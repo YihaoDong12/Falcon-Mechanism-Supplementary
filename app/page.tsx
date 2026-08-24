@@ -161,7 +161,7 @@ export default function Home() {
         <div className="hero-ghost">FALCON</div>
         <div className="hero-copy">
           <p className="eyebrow">SUPPLEMENTARY MATERIALS · JCDE · UPDATED 13 AUG 2026</p>
-          <h1>Trajectory Synthesis of a<br/><em>Three-Joint, Five-DOF</em><br/>Falcon-Inspired Flapping Mechanism</h1>
+          <h1>Trajectory Synthesis of a<br/><em>Three-Joint, <br /> Five-DOF</em><br/>Falcon-Inspired Flapping Mechanism</h1>
           <p className="dek">By sensitivity-partitioned CMA-ES and SQP. This record links confidence-aware markerless flight reconstruction, analytical closed-loop synthesis, event-level replay, and the periodic-L6 extension reported in the updated manuscript.</p>
           <div className="authors">Yihao Dong · Vladimir Parezanovic · Yusra Abdulrahman<br/><span>Khalifa University · Aerospace Engineering</span></div>
         </div>
