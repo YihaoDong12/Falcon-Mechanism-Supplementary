@@ -10,7 +10,7 @@ This archive supports the normalized-phase base candidate selected at evaluation
 - `data/target_source_workbook.xlsx`: source workbook and initialization record.
 - `data/target_initialized_equal_arc_76_mm.csv`: initialized 76-phase effective pseudo-three-dimensional design reference.
 - `data/final_variables_and_bounds.csv`: selected event variables and bounds.
-- `data/inverse_rotated_strict_trajectories.csv`: target and generated wrist/wingtip trajectories.
+- `data/inverse_rotated_strict_trajectories.csv`: design-reference and generated wrist/wingtip trajectories.
 - `data/cma_generations.csv`: CMA-ES generation history.
 - `data/partition_splits.csv`: sensitivity-partition decisions.
 - `data/slsqp_calls.csv`: accepted SQP call history (legacy filename retained from the run record).
