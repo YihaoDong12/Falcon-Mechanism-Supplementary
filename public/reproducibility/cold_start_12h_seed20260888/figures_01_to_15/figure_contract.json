@@ -1,0 +1,29 @@
+{
+  "core_conclusion": "An independent 12-hour no-anchor cold start reproduced the published 45 mm result at 47.82 mm terminal score; path differences are stochastic and scientifically expected.",
+  "evidence_chain": {
+    "01-06": "cross-seed metrics, convergence, strict trajectories, and residuals",
+    "07-10": "optimizer stages, periodic geometry, phase origin, and target pose",
+    "11-15": "bounds, mechanism, O-P-Q placement, and complete reproducibility audit"
+  },
+  "archetype": "quantitative grid with mechanism-led validation panels",
+  "backend": "Python/matplotlib exclusively",
+  "export_contract": {
+    "formats": [
+      "PNG 300 dpi",
+      "PDF",
+      "SVG editable text",
+      "TIFF 300 dpi LZW"
+    ],
+    "background": "white",
+    "font": "Arial/Helvetica/DejaVu Sans fallback",
+    "source_data": "C:\\Users\\Dakota\\OneDrive - ku.ac.ae\\Study\\FlapingWing\\最终方案\\active_runs\\20260813_183000_cold_no_anchor_pm0p25_strict_12h_seed20260888\\02_outputs\\source_data"
+  },
+  "review_risks": [
+    "A different stochastic seed is expected to follow a different search path.",
+    "The 45.43 mm historical result is an external comparator and was not used for initialization.",
+    "Tip and Wrist are not both below 25 mm, so the target is not achieved.",
+    "Trajectory curves are closed within each named series; no cross-series segment is drawn.",
+    "O-P and P-Q are rendered as separate physical segments using the original L15 definition.",
+    "The recorder contains a valid sensitivity probe 0.0214 mm below the terminal checkpoint; both are disclosed."
+  ]
+}

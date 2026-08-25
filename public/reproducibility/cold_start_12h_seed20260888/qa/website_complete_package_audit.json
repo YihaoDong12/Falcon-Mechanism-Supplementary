@@ -1,0 +1,91 @@
+{
+  "schema": "website-cold-start-package-audit-v1",
+  "generated_at_utc": "2026-08-14T09:50:18.1100154Z",
+  "package_path": "C:\\Users\\Dakota\\OneDrive - ku.ac.ae\\Study\\FlapingWing\\当前文件\\Falcon_Supplementary_Website\\public\\reproducibility\\cold_start_12h_seed20260888",
+  "status": "pass",
+  "purpose": "turnkey 12-hour no-anchor cold-start reproduction and independent result-regime comparison",
+  "formal_settings": {
+    "seed": 20260888,
+    "minutes": 720,
+    "workers": 8,
+    "search_scope": "all",
+    "stored_coordinates": 55,
+    "independent_variables": 54,
+    "start_checkpoint": "",
+    "transferred_design_coordinates": 0
+  },
+  "rotation_bounds": {
+    "Target_Rx_rad": [
+      -0.25,
+      0.25
+    ],
+    "Target_Rz_rad": [
+      -0.25,
+      0.25
+    ],
+    "Target_Ry_rad": [
+      -0.25,
+      0.25
+    ]
+  },
+  "hashes": {
+    "expected": {
+      "model": "04B37250D57CBB7CA38A437D5D3898D17544556F1F059B40A5C8CEAB97491990",
+      "optimizer": "CB66F6F50F0AA958E07C983955A36CB7979262692FF88163C813049BEA256F18",
+      "input_contract": "F2850EADA9582F301F0510FCBCEF0704C3A2699E068BC4F61CDF9AA0ACBDD989"
+    },
+    "actual": {
+      "model": "04B37250D57CBB7CA38A437D5D3898D17544556F1F059B40A5C8CEAB97491990",
+      "optimizer": "CB66F6F50F0AA958E07C983955A36CB7979262692FF88163C813049BEA256F18",
+      "input_contract": "F2850EADA9582F301F0510FCBCEF0704C3A2699E068BC4F61CDF9AA0ACBDD989"
+    }
+  },
+  "checks": {
+    "model_hash_matches": true,
+    "optimizer_hash_matches": true,
+    "input_contract_hash_matches": true,
+    "rotation_bounds_pm0p25": true,
+    "stored_coordinate_count_55": true,
+    "independent_dimension_54": true,
+    "launcher_720_minutes": true,
+    "launcher_seed_20260888": true,
+    "launcher_8_workers": true,
+    "launcher_search_scope_all": true,
+    "launcher_has_no_checkpoint_argument": true,
+    "required_model_layout_present": true,
+    "required_input_layout_present": true,
+    "terminal_checkpoint_present": true,
+    "report_pdf_present": true,
+    "machine_qa_pass": true,
+    "visual_qa_pass": true,
+    "model_contract_tests_passed": true,
+    "initialized_target_tests_passed": true
+  },
+  "failed_checks": [],
+  "test_summary": {
+    "tests_run": 13,
+    "failures": 0,
+    "errors": 0,
+    "python_warning": "Could not find platform independent libraries <prefix>; non-fatal environment warning"
+  },
+  "terminal_metrics_mm": {
+    "tip_rmse": 46.55424091900677,
+    "wrist_rmse": 47.7578458871727,
+    "combined_rmse": 47.15988332962595,
+    "formal_score": 47.824032170158446
+  },
+  "lowest_recorded_valid_event_mm": {
+    "evaluation": 1323633,
+    "tip_rmse": 46.60836675647771,
+    "wrist_rmse": 47.72001032423929,
+    "combined_rmse": 47.16746355832503,
+    "formal_score": 47.80263765778889
+  },
+  "original_report_metrics_mm": {
+    "tip_rmse": 45.42783052714538,
+    "wrist_rmse": 45.55794661256254,
+    "combined_rmse": 45.49293508862744,
+    "formal_score": 45.812605455199936
+  },
+  "interpretation": "The corrected website package is self-contained for the frozen formal contract and reproduces the original approximately 45-48 mm metric regime. Identical stochastic paths or parameter vectors are not required, and simultaneous Tip/Wrist RMSE below 25 mm is not claimed."
+}

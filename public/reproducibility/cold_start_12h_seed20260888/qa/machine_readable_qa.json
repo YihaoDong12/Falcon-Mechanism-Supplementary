@@ -1,0 +1,247 @@
+{
+  "generated_at_utc": "2026-08-14T09:43:28.746145+00:00",
+  "status": "pass",
+  "checks": [
+    {
+      "name": "formal_processes_exited",
+      "passed": true
+    },
+    {
+      "name": "stable_snapshots_20s",
+      "passed": true,
+      "value_seconds": 21.377775
+    },
+    {
+      "name": "independent_replay",
+      "passed": true
+    },
+    {
+      "name": "figure_count_at_least_15",
+      "passed": true,
+      "value": 15
+    },
+    {
+      "name": "all_figure_exports_exist",
+      "passed": true
+    },
+    {
+      "name": "all_png_nonblank",
+      "passed": true
+    },
+    {
+      "name": "mechanism_mp4",
+      "passed": true,
+      "bytes": 912516
+    },
+    {
+      "name": "mechanism_gif",
+      "passed": true,
+      "bytes": 1655045
+    },
+    {
+      "name": "markdown_report",
+      "passed": true,
+      "bytes": 12822
+    },
+    {
+      "name": "pdf_report",
+      "passed": true,
+      "bytes": 2886797
+    },
+    {
+      "name": "parameter_model_package",
+      "passed": true
+    },
+    {
+      "name": "threshold_claim_calibrated",
+      "passed": true
+    },
+    {
+      "name": "legacy_website_limit_disclosed",
+      "passed": true
+    },
+    {
+      "name": "figure_contact_sheet_visual_review",
+      "passed": true
+    },
+    {
+      "name": "pdf_render_visual_review",
+      "passed": true,
+      "pages_reviewed": 12
+    }
+  ],
+  "figure_checks": [
+    {
+      "path": "C:\\Users\\Dakota\\OneDrive - ku.ac.ae\\Study\\FlapingWing\\最终方案\\active_runs\\20260813_183000_cold_no_anchor_pm0p25_strict_12h_seed20260888\\02_outputs\\figures_01_to_15\\png\\01_cross_seed_reproduction.png",
+      "width": 2194,
+      "height": 1204,
+      "gray_std": 61.30901224679526,
+      "nonwhite_fraction": 0.4721586658873339,
+      "passed": true
+    },
+    {
+      "path": "C:\\Users\\Dakota\\OneDrive - ku.ac.ae\\Study\\FlapingWing\\最终方案\\active_runs\\20260813_183000_cold_no_anchor_pm0p25_strict_12h_seed20260888\\02_outputs\\figures_01_to_15\\png\\02_optimizer_convergence.png",
+      "width": 2194,
+      "height": 1204,
+      "gray_std": 25.698376496363416,
+      "nonwhite_fraction": 0.02640317749706993,
+      "passed": true
+    },
+    {
+      "path": "C:\\Users\\Dakota\\OneDrive - ku.ac.ae\\Study\\FlapingWing\\最终方案\\active_runs\\20260813_183000_cold_no_anchor_pm0p25_strict_12h_seed20260888\\02_outputs\\figures_01_to_15\\png\\03_strict_trajectory_orthographic.png",
+      "width": 3274,
+      "height": 1174,
+      "gray_std": 30.25925438289743,
+      "nonwhite_fraction": 0.04133647060782439,
+      "passed": true
+    },
+    {
+      "path": "C:\\Users\\Dakota\\OneDrive - ku.ac.ae\\Study\\FlapingWing\\最终方案\\active_runs\\20260813_183000_cold_no_anchor_pm0p25_strict_12h_seed20260888\\02_outputs\\figures_01_to_15\\png\\04_phasewise_strict_residual.png",
+      "width": 2194,
+      "height": 1204,
+      "gray_std": 28.836685201109905,
+      "nonwhite_fraction": 0.2611706042150595,
+      "passed": true
+    },
+    {
+      "path": "C:\\Users\\Dakota\\OneDrive - ku.ac.ae\\Study\\FlapingWing\\最终方案\\active_runs\\20260813_183000_cold_no_anchor_pm0p25_strict_12h_seed20260888\\02_outputs\\figures_01_to_15\\png\\05_cartesian_residual_components.png",
+      "width": 2192,
+      "height": 1654,
+      "gray_std": 29.576122230163847,
+      "nonwhite_fraction": 0.042154222455626264,
+      "passed": true
+    },
+    {
+      "path": "C:\\Users\\Dakota\\OneDrive - ku.ac.ae\\Study\\FlapingWing\\最终方案\\active_runs\\20260813_183000_cold_no_anchor_pm0p25_strict_12h_seed20260888\\02_outputs\\figures_01_to_15\\png\\06_residual_distribution.png",
+      "width": 2494,
+      "height": 1084,
+      "gray_std": 45.61654023668294,
+      "nonwhite_fraction": 0.15272447231288672,
+      "passed": true
+    },
+    {
+      "path": "C:\\Users\\Dakota\\OneDrive - ku.ac.ae\\Study\\FlapingWing\\最终方案\\active_runs\\20260813_183000_cold_no_anchor_pm0p25_strict_12h_seed20260888\\02_outputs\\figures_01_to_15\\png\\07_optimizer_activity_and_finalization.png",
+      "width": 2494,
+      "height": 1084,
+      "gray_std": 63.94284424614688,
+      "nonwhite_fraction": 0.2568958859195649,
+      "passed": true
+    },
+    {
+      "path": "C:\\Users\\Dakota\\OneDrive - ku.ac.ae\\Study\\FlapingWing\\最终方案\\active_runs\\20260813_183000_cold_no_anchor_pm0p25_strict_12h_seed20260888\\02_outputs\\figures_01_to_15\\png\\08_periodic_lengths_and_l32_identity.png",
+      "width": 2193,
+      "height": 1534,
+      "gray_std": 28.013053221875285,
+      "nonwhite_fraction": 0.038438352206350536,
+      "passed": true
+    },
+    {
+      "path": "C:\\Users\\Dakota\\OneDrive - ku.ac.ae\\Study\\FlapingWing\\最终方案\\active_runs\\20260813_183000_cold_no_anchor_pm0p25_strict_12h_seed20260888\\02_outputs\\figures_01_to_15\\png\\09_b_input_and_phase_origin.png",
+      "width": 2494,
+      "height": 1084,
+      "gray_std": 28.959178260340252,
+      "nonwhite_fraction": 0.03264365843337663,
+      "passed": true
+    },
+    {
+      "path": "C:\\Users\\Dakota\\OneDrive - ku.ac.ae\\Study\\FlapingWing\\最终方案\\active_runs\\20260813_183000_cold_no_anchor_pm0p25_strict_12h_seed20260888\\02_outputs\\figures_01_to_15\\png\\10_target_pose_from_event.png",
+      "width": 2494,
+      "height": 1084,
+      "gray_std": 59.42924829578737,
+      "nonwhite_fraction": 0.22314070374063805,
+      "passed": true
+    },
+    {
+      "path": "C:\\Users\\Dakota\\OneDrive - ku.ac.ae\\Study\\FlapingWing\\最终方案\\active_runs\\20260813_183000_cold_no_anchor_pm0p25_strict_12h_seed20260888\\02_outputs\\figures_01_to_15\\png\\11_variable_bounds_atlas.png",
+      "width": 2494,
+      "height": 1234,
+      "gray_std": 26.14181230985773,
+      "nonwhite_fraction": 0.027915619853937944,
+      "passed": true
+    },
+    {
+      "path": "C:\\Users\\Dakota\\OneDrive - ku.ac.ae\\Study\\FlapingWing\\最终方案\\active_runs\\20260813_183000_cold_no_anchor_pm0p25_strict_12h_seed20260888\\02_outputs\\figures_01_to_15\\png\\12_complete_mechanism_phase_atlas.png",
+      "width": 3274,
+      "height": 2254,
+      "gray_std": 28.512981025508886,
+      "nonwhite_fraction": 0.022353120685739435,
+      "passed": true
+    },
+    {
+      "path": "C:\\Users\\Dakota\\OneDrive - ku.ac.ae\\Study\\FlapingWing\\最终方案\\active_runs\\20260813_183000_cold_no_anchor_pm0p25_strict_12h_seed20260888\\02_outputs\\figures_01_to_15\\png\\13_mechanism_three_view.png",
+      "width": 3274,
+      "height": 1174,
+      "gray_std": 30.283384436625877,
+      "nonwhite_fraction": 0.0376665462957856,
+      "passed": true
+    },
+    {
+      "path": "C:\\Users\\Dakota\\OneDrive - ku.ac.ae\\Study\\FlapingWing\\最终方案\\active_runs\\20260813_183000_cold_no_anchor_pm0p25_strict_12h_seed20260888\\02_outputs\\figures_01_to_15\\png\\14_original_oppq_geometry.png",
+      "width": 3274,
+      "height": 994,
+      "gray_std": 29.532025423830135,
+      "nonwhite_fraction": 0.023637241899779865,
+      "passed": true
+    },
+    {
+      "path": "C:\\Users\\Dakota\\OneDrive - ku.ac.ae\\Study\\FlapingWing\\最终方案\\active_runs\\20260813_183000_cold_no_anchor_pm0p25_strict_12h_seed20260888\\02_outputs\\figures_01_to_15\\png\\15_independent_audit_dashboard.png",
+      "width": 2494,
+      "height": 1234,
+      "gray_std": 71.17460212354659,
+      "nonwhite_fraction": 0.27210816494432666,
+      "passed": true
+    }
+  ],
+  "visual_review": {
+    "status": "pass",
+    "contact_sheet": "figures_01_to_15_contact_sheet.png",
+    "pdf_pages_rendered": 12,
+    "checks": [
+      "no incoherent overlap or clipping",
+      "figure labels and axes readable",
+      "OP-PQ is rendered as two separate links",
+      "no false cross-series polyline corner",
+      "report pagination is clean"
+    ]
+  },
+  "terminal_checkpoint": {
+    "label": "terminal_checkpoint_incumbent",
+    "tip_rmse_mm": 46.55424091900677,
+    "wrist_rmse_mm": 47.7578458871727,
+    "combined_rmse_mm": 47.15988332962595,
+    "p64_bottleneck_mm": 47.37522345720865,
+    "stutter_penalty_mm": 0.4488087129498007,
+    "formal_score_mm": 47.824032170158446,
+    "pose": {
+      "Target_Tx_mm": -157.0508550002687,
+      "Target_Ty_mm": -94.03799823348245,
+      "Target_Tz_mm": 33.56690398371859,
+      "Target_Rx_rad": 0.023477609100502672,
+      "Target_Ry_rad": 0.07434283690237714,
+      "Target_Rz_rad": -0.24955496145170575
+    },
+    "both_below_25_mm": false
+  },
+  "lowest_recorded_event": {
+    "label": "lowest_recorded_valid_event",
+    "evaluation": 1323633,
+    "stage": "sqp_sensitivity_probe",
+    "round": 17,
+    "region_id": 186,
+    "tip_rmse_mm": 46.60836675647771,
+    "wrist_rmse_mm": 47.72001032423929,
+    "combined_rmse_mm": 47.16746355832503,
+    "p64_bottleneck_mm": 47.35361905695235,
+    "stutter_penalty_mm": 0.4490186008365444,
+    "formal_score_mm": 47.80263765778889,
+    "pose": {
+      "Target_Tx_mm": -157.0508550002687,
+      "Target_Ty_mm": -94.03799823348245,
+      "Target_Tz_mm": 33.56690398371859,
+      "Target_Rx_rad": 0.023477609100502672,
+      "Target_Ry_rad": 0.07434283690237714,
+      "Target_Rz_rad": -0.24955496145170575
+    },
+    "both_below_25_mm": false
+  }
+}

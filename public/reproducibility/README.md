@@ -1,6 +1,6 @@
 # Reproducibility archive
 
-This archive supports the strict-phase event selected at evaluation 1,074,004 from the 12-hour cold-start run.
+This archive separates two evidence levels: the historical selected-event replay package and a complete independently audited 12-hour no-anchor cold-start package.
 
 ## Contents
 
@@ -17,3 +17,18 @@ This archive supports the strict-phase event selected at evaluation 1,074,004 fr
 - `data/sha256_manifest.json`: hashes for the frozen optimization inputs.
 
 Independent event replay reproduced the reported metrics to a maximum absolute difference of `6.82e-13`. The launcher did not complete checkpoint-level finalization; the archive therefore supports the selected event and does not claim a finalized terminal checkpoint or a universal global optimum.
+
+## Complete independent 12-hour cold start
+
+The directory `cold_start_12h_seed20260888/` contains the exact frozen model, optimizer, formal input contract, target source files, a no-checkpoint launcher, terminal and lowest-recorded parameters, independent replay evidence, the Chinese Markdown/PDF report, machine-readable QA, and a complete SHA-256 manifest.
+
+- Formal seed: `20260888`
+- Budget: `720` minutes with `8` workers
+- Search: all `54` independent variables, no anchor, no transferred design coordinates
+- Terminal Tip/Wrist/combined RMSE: `46.55424091900677 / 47.75784588717270 / 47.15988332962595 mm`
+- Terminal formal score: `47.82403217015845 mm`
+- Lowest valid recorded formal score: `47.80263765778889 mm`
+- Original-report Tip/Wrist/combined RMSE: `45.42783052714538 / 45.55794661256254 / 45.49293508862744 mm`
+- Original-report formal score: `45.812605455199936 mm`
+
+The independent seed reproduces the original report's approximately `45-48 mm` metric regime. Stochastic evaluations and parameter vectors are not expected to be identical. Tip and Wrist are not simultaneously below `25 mm`, so the target threshold is not claimed.

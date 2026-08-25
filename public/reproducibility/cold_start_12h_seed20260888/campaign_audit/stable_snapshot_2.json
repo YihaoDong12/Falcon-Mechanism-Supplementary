@@ -1,0 +1,39 @@
+{
+  "captured_at_utc": "2026-08-14T09:42:15.953115+00:00",
+  "snapshot_index": 2,
+  "active_optimizer_or_launcher_processes": [],
+  "files": {
+    "C:\\Users\\Dakota\\OneDrive - ku.ac.ae\\Study\\FlapingWing\\最终方案\\active_runs\\20260813_183000_cold_no_anchor_pm0p25_strict_12h_seed20260888\\cold_no_anchor_pm0p25_strict_12h_seed20260888_checkpoint.npz": {
+      "size": 62959,
+      "mtime_ns": 1786673599579602100
+    },
+    "C:\\Users\\Dakota\\OneDrive - ku.ac.ae\\Study\\FlapingWing\\最终方案\\active_runs\\20260813_183000_cold_no_anchor_pm0p25_strict_12h_seed20260888\\cold_no_anchor_pm0p25_strict_12h_seed20260888_summary.json": {
+      "size": 3216987,
+      "mtime_ns": 1786673602483303900
+    },
+    "C:\\Users\\Dakota\\OneDrive - ku.ac.ae\\Study\\FlapingWing\\最终方案\\active_runs\\20260813_183000_cold_no_anchor_pm0p25_strict_12h_seed20260888\\cold_no_anchor_pm0p25_strict_12h_seed20260888_variables.csv": {
+      "size": 3290,
+      "mtime_ns": 1786673599586029500
+    },
+    "C:\\Users\\Dakota\\OneDrive - ku.ac.ae\\Study\\FlapingWing\\最终方案\\active_runs\\20260813_183000_cold_no_anchor_pm0p25_strict_12h_seed20260888\\cold_no_anchor_pm0p25_strict_12h_seed20260888_trace.jsonl": {
+      "size": 7108410,
+      "mtime_ns": 1786673602416171700
+    },
+    "C:\\Users\\Dakota\\OneDrive - ku.ac.ae\\Study\\FlapingWing\\最终方案\\active_runs\\20260813_183000_cold_no_anchor_pm0p25_strict_12h_seed20260888\\optimization_data\\20260813T141251Z_7ec7f0c9d9\\events.jsonl": {
+      "size": 95718090,
+      "mtime_ns": 1786673602628594300
+    },
+    "C:\\Users\\Dakota\\OneDrive - ku.ac.ae\\Study\\FlapingWing\\最终方案\\active_runs\\20260813_183000_cold_no_anchor_pm0p25_strict_12h_seed20260888\\optimization_data\\20260813T141251Z_7ec7f0c9d9\\manifest.json": {
+      "size": 3619523,
+      "mtime_ns": 1786674474819641500
+    },
+    "C:\\Users\\Dakota\\OneDrive - ku.ac.ae\\Study\\FlapingWing\\最终方案\\active_runs\\20260813_183000_cold_no_anchor_pm0p25_strict_12h_seed20260888\\optimization_data\\20260813T141251Z_7ec7f0c9d9\\evaluation_counts.json": {
+      "size": 212,
+      "mtime_ns": 1786673579327598000
+    },
+    "C:\\Users\\Dakota\\OneDrive - ku.ac.ae\\Study\\FlapingWing\\最终方案\\active_runs\\20260813_183000_cold_no_anchor_pm0p25_strict_12h_seed20260888\\optimization_data\\20260813T141251Z_7ec7f0c9d9\\progress.json": {
+      "size": 1752,
+      "mtime_ns": 1786674474702213900
+    }
+  }
+}

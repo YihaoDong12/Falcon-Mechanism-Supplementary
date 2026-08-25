@@ -1,0 +1,229 @@
+{
+  "schema_version": "1.0.0",
+  "classification": "independent_frozen_model_replay_and_cross_seed_comparison",
+  "valid": true,
+  "same_scientific_conclusion": true,
+  "current_seed": 20260888,
+  "paper_reference_seed": 20260872,
+  "current": {
+    "tip_rmse_mm": 46.55424091900677,
+    "wrist_rmse_mm": 47.7578458871727,
+    "combined_rmse_mm": 47.15988332962595,
+    "p64_bottleneck_mm": 47.37522345720865,
+    "stutter_penalty_mm": 0.4488087129498007,
+    "formal_objective_mm": 47.824032170158446,
+    "sample_count": 76,
+    "strict_correspondence": 1.0,
+    "tip_geometry": {
+      "axis_rmse_mm": [
+        34.27752015147601,
+        26.901744768599112,
+        16.390396218982318
+      ],
+      "mean_vector_mm": [
+        0.27867227911673653,
+        -20.911000564114296,
+        1.7541031314737485
+      ],
+      "mean_vector_norm_mm": 20.986292684211342,
+      "radial_p50_p90_p95_max_mm": [
+        43.55514250125445,
+        65.1020870250634,
+        68.49947161953148,
+        70.3410272116144
+      ],
+      "covariance_eigenvalues_mm2": [
+        1370.215091488108,
+        292.60744943277024,
+        87.07529755556367
+      ],
+      "principal_variance_fraction": 0.7830257637674971
+    },
+    "wrist_geometry": {
+      "axis_rmse_mm": [
+        34.205627792826675,
+        29.920565730437726,
+        14.681505966763028
+      ],
+      "mean_vector_mm": [
+        1.1448249745632277,
+        2.2438883996399377,
+        -3.40419088833702
+      ],
+      "mean_vector_norm_mm": 4.234876028487631,
+      "radial_p50_p90_p95_max_mm": [
+        47.68622625881654,
+        59.91302372237657,
+        61.80358271934121,
+        62.42931438094517
+      ],
+      "covariance_eigenvalues_mm2": [
+        1851.15189409212,
+        388.5732974536747,
+        53.32417951123551
+      ],
+      "principal_variance_fraction": 0.8072882849612576
+    }
+  },
+  "paper_reference": {
+    "tip_rmse_mm": 45.42783052714547,
+    "wrist_rmse_mm": 45.55794661256261,
+    "combined_rmse_mm": 45.492935088627526,
+    "p64_bottleneck_mm": 45.49581520493582,
+    "stutter_penalty_mm": 0.3167902502641805,
+    "formal_objective_mm": 45.81260545520001,
+    "sample_count": 76,
+    "strict_correspondence": 1.0,
+    "tip_geometry": {
+      "axis_rmse_mm": [
+        38.7433100397217,
+        20.021274695851577,
+        12.719759161332517
+      ],
+      "mean_vector_mm": [
+        3.104214983197744,
+        -11.463129813249106,
+        0.6285931975382204
+      ],
+      "mean_vector_norm_mm": 11.892629027481735,
+      "radial_p50_p90_p95_max_mm": [
+        36.262254065535274,
+        71.07994045029032,
+        73.95325779503241,
+        76.1662746332236
+      ],
+      "covariance_eigenvalues_mm2": [
+        1613.2466726912774,
+        250.87131782451374,
+        83.76521285152737
+      ],
+      "principal_variance_fraction": 0.8282050329827001
+    },
+    "wrist_geometry": {
+      "axis_rmse_mm": [
+        33.93920014310495,
+        24.62232088475457,
+        17.815681503875965
+      ],
+      "mean_vector_mm": [
+        -2.076137596066033,
+        -7.823358407354043,
+        0.5903687362007128
+      ],
+      "mean_vector_norm_mm": 8.115652736064996,
+      "radial_p50_p90_p95_max_mm": [
+        40.62062892727443,
+        70.88023792831567,
+        73.86681516924013,
+        74.90700572412673
+      ],
+      "covariance_eigenvalues_mm2": [
+        1753.544980958178,
+        246.79994584219222,
+        36.11325582327775
+      ],
+      "principal_variance_fraction": 0.8610758600007283
+    }
+  },
+  "current_minus_paper": {
+    "tip_rmse_mm": 1.126410391861306,
+    "wrist_rmse_mm": 2.1998992746100896,
+    "combined_rmse_mm": 1.6669482409984226,
+    "formal_objective_mm": 2.0114267149584393
+  },
+  "current_minus_summary": {
+    "tip_mm": 0.0,
+    "wrist_mm": 0.0,
+    "combined_mm": 0.0,
+    "objective_mm": 1.4210854715202004e-14
+  },
+  "contract": {
+    "stored_coordinates": 55,
+    "independent_variables": 54,
+    "variable_names_match_model": true,
+    "all_coordinates_within_recorded_bounds": true,
+    "rotation_bounds_rad": [
+      [
+        -0.25,
+        0.25
+      ],
+      [
+        -0.25,
+        0.25
+      ],
+      [
+        -0.25,
+        0.25
+      ]
+    ],
+    "derived_b_z_c3c_identity_abs_mm": 2.460254222569347e-13,
+    "strict_same_index": true,
+    "coupled_6d_equal_arc": true,
+    "no_checkpoint_anchor": true,
+    "elapsed_seconds": 43221.42771020002,
+    "evaluations": 6614460
+  },
+  "hashes": {
+    "model_sha256": "04B37250D57CBB7CA38A437D5D3898D17544556F1F059B40A5C8CEAB97491990",
+    "optimizer_sha256": "CB66F6F50F0AA958E07C983955A36CB7979262692FF88163C813049BEA256F18",
+    "input_contract_sha256": "F2850EADA9582F301F0510FCBCEF0704C3A2699E068BC4F61CDF9AA0ACBDD989"
+  },
+  "expected_hashes": {
+    "model_sha256": "04B37250D57CBB7CA38A437D5D3898D17544556F1F059B40A5C8CEAB97491990",
+    "optimizer_sha256": "CB66F6F50F0AA958E07C983955A36CB7979262692FF88163C813049BEA256F18",
+    "input_contract_sha256": "F2850EADA9582F301F0510FCBCEF0704C3A2699E068BC4F61CDF9AA0ACBDD989"
+  },
+  "optimizer_behavior": {
+    "stage_record_counts": {
+      "feasibility_cma": 1,
+      "single_stage": 1,
+      "cmaes": 7859,
+      "slsqp_round_best_selection": 68,
+      "slsqp_skipped_high_rmse": 4,
+      "slsqp": 37163,
+      "slsqp_refinement_result": 64,
+      "outer_stagnation_restart": 25
+    },
+    "last_evaluation": 6614460,
+    "cma_generation_count": 7859,
+    "cma_valid_fraction_mean": 0.5529183632353565,
+    "cma_sigma_min_max": [
+      0.00025,
+      0.18
+    ],
+    "cma_generation_best_min_mm": 48.05316343008396,
+    "sqp_record_count": 37299,
+    "sqp_best_min_mm": 47.82403217015843
+  },
+  "paper_reference_optimizer_behavior": {
+    "stage_record_counts": {
+      "feasibility_cma": 1,
+      "single_stage": 1,
+      "cmaes": 6507,
+      "slsqp_round_best_selection": 56,
+      "slsqp_skipped_high_rmse": 5,
+      "slsqp": 74946,
+      "slsqp_refinement_result": 51,
+      "outer_stagnation_restart": 19
+    },
+    "last_evaluation": 4669502,
+    "cma_generation_count": 6507,
+    "cma_valid_fraction_mean": 0.769316537318785,
+    "cma_sigma_min_max": [
+      0.00025,
+      0.18
+    ],
+    "cma_generation_best_min_mm": 46.176480840060734,
+    "sqp_record_count": 75058,
+    "sqp_best_min_mm": 45.812605455199936
+  },
+  "budget_comparison": {
+    "current_elapsed_seconds": 43221.42771020002,
+    "paper_elapsed_seconds": 43212.94852029998,
+    "current_evaluations": 6614460,
+    "paper_evaluations": 4669502,
+    "evaluation_count_delta": 1944958,
+    "evaluation_count_ratio": 1.4165236464188258
+  },
+  "launcher_status_note": "The optimizer produced complete summary/trace/archive artifacts and a terminal JSON payload; launcher marked failed only because PowerShell returned a null ExitCode after WaitForExit."
+}

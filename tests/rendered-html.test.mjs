@@ -32,7 +32,9 @@ test("server-renders the complete supplementary archive", async () => {
 
   const html = await response.text();
   assert.match(html, /<title>Trajectory Synthesis of a Three-Joint, Five-DOF Falcon-Inspired Flapping Mechanism by Sensitivity-Partitioned CMA-ES and SQP<\/title>/i);
-  assert.match(html, /UPDATED 13 AUG 2026/);
+  assert.match(html, /SYNCHRONIZED 25 AUG 2026/);
+  assert.match(html, /Confidence-weighted DeepLabCut observations were registered across views/);
+  assert.match(html, /trajectory-plane normal differed from the target by 53\.06/);
   assert.match(html, /media\/web\/optimization-convergence\.mp4/);
   assert.match(html, /media\/web\/optimized-mechanism\.mp4/);
   assert.equal((html.match(/media\/web\/optimized-mechanism\.mp4/g) ?? []).length, 1);
@@ -98,5 +100,9 @@ test("ships the paper, scientific videos, and replay data", async () => {
     access(new URL("public/reproducibility/l6_extension/input/optimization_input.json", templateRoot)),
     access(new URL("public/reproducibility/l6_extension/results/phasewise_replay.csv", templateRoot)),
     access(new URL("public/reproducibility/l6_extension/results/independent_replay_audit.json", templateRoot)),
+    access(new URL("public/reproducibility/cold_start_12h_seed20260888/run_cold_start_12h.ps1", templateRoot)),
+    access(new URL("public/reproducibility/cold_start_12h_seed20260888/report/original_model_12h_reproducibility_report_zh.pdf", templateRoot)),
+    access(new URL("public/reproducibility/cold_start_12h_seed20260888/qa/machine_readable_qa.json", templateRoot)),
+    access(new URL("public/reproducibility/cold_start_12h_seed20260888/sha256_manifest.json", templateRoot)),
   ]);
 });
