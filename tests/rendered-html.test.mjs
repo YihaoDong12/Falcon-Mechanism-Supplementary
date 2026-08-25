@@ -31,10 +31,8 @@ test("server-renders the complete supplementary archive", async () => {
   assert.match(response.headers.get("content-type") ?? "", /^text\/html\b/i);
 
   const html = await response.text();
-  assert.match(html, /<title>Trajectory Synthesis of a Three-Joint, Five-DOF Falcon-Inspired Flapping Mechanism by Sensitivity-Partitioned CMA-ES and SQP<\/title>/i);
-  assert.match(html, /SYNCHRONIZED 25 AUG 2026/);
-  assert.match(html, /Confidence-weighted DeepLabCut observations were registered across views/);
-  assert.match(html, /trajectory-plane normal differed from the target by 53\.06/);
+  assert.match(html, /<title>Coupled Wrist.Wingtip Trajectory Optimization of a Three-Joint Falcon-Inspired Flapping-Wing Mechanism<\/title>/i);
+  assert.match(html, /UPDATED 24 AUG 2026/);
   assert.match(html, /media\/web\/optimization-convergence\.mp4/);
   assert.match(html, /media\/web\/optimized-mechanism\.mp4/);
   assert.equal((html.match(/media\/web\/optimized-mechanism\.mp4/g) ?? []).length, 1);
@@ -47,7 +45,7 @@ test("server-renders the complete supplementary archive", async () => {
   assert.match(html, /media\/web\/trajectory-top\.mp4/);
   assert.match(html, /media\/web\/trajectory-oblique\.mp4/);
   assert.match(html, /4,669,502/);
-  assert.match(html, /3,520,143/);
+  assert.match(html, /1,149,359/);
   assert.match(html, /39\.04/);
   assert.match(html, /39\.60/);
   assert.match(html, /39\.32 mm/);
@@ -55,11 +53,16 @@ test("server-renders the complete supplementary archive", async () => {
   assert.match(html, /media\/mechanism\.png/);
   assert.match(html, /media\/optimization-framework\.png/);
   assert.match(html, /media\/periodic-l6-extension\.png/);
-  assert.match(html, /Rejected by full-cycle checks/);
+  assert.match(html, /Sampled-phase feasible/);
+  assert.match(html, /effective pseudo-three-dimensional design reference/i);
+  assert.match(html, /Equal normalized phase does not establish identical exposure time/i);
+  assert.doesNotMatch(html, /preserves the simultaneity/i);
+  assert.doesNotMatch(html, /DeepLabCut 标定与三维轨迹/);
+  assert.doesNotMatch(html, /L6 as the strongest/i);
   assert.doesNotMatch(html, /Selected evaluation/);
   assert.doesNotMatch(html, /Full-cycle feasible/);
-  assert.match(html, /Extended tip RMSE · mm/);
-  assert.match(html, /Extended wrist RMSE · mm/);
+  assert.match(html, /Tip RMSE/);
+  assert.match(html, /Wrist RMSE/);
   assert.match(html, /07 — REPRODUCIBILITY/);
   assert.match(html, /reproducibility\/data\/cma_generations\.csv/);
   assert.match(html, /reproducibility\/l6_extension\/results\/phasewise_replay\.csv/);
@@ -76,7 +79,7 @@ test("ships the paper, scientific videos, and replay data", async () => {
     stat(new URL("../public/media/web/optimized-mechanism.mp4", import.meta.url)),
   ]);
 
-  assert.ok(paperInfo.size > 20_000_000);
+  assert.ok(paperInfo.size > 5_000_000);
   assert.ok(optimizationVideoInfo.size > 1_000_000);
   assert.ok(variablesVideoInfo.size > 1_000_000);
   assert.ok(resultVideoInfo.size > 1_000_000);

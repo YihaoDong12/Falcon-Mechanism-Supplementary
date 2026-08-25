@@ -19,7 +19,7 @@ if (Test-Path $sourcePath) {
   $matrix = [System.Drawing.Imaging.ColorMatrix]::new()
   $matrix.Matrix33 = 0.42
   $attrs.SetColorMatrix($matrix)
-  $graphics.DrawImage($source, [System.Drawing.Rectangle]::new(730, 116, 440, 350), 0, 0, $source.Width, $source.Height, [System.Drawing.GraphicsUnit]::Pixel, $attrs)
+  $graphics.DrawImage($source, [System.Drawing.Rectangle]::new(800, 116, 370, 350), 0, 0, $source.Width, $source.Height, [System.Drawing.GraphicsUnit]::Pixel, $attrs)
   $attrs.Dispose()
   $source.Dispose()
 }
@@ -27,12 +27,12 @@ if (Test-Path $sourcePath) {
 $ink = [System.Drawing.SolidBrush]::new([System.Drawing.Color]::FromArgb(31, 41, 51))
 $blue = [System.Drawing.SolidBrush]::new([System.Drawing.Color]::FromArgb(60, 84, 136))
 $coral = [System.Drawing.SolidBrush]::new([System.Drawing.Color]::FromArgb(230, 75, 53))
-$title = [System.Drawing.Font]::new('Arial', 49, [System.Drawing.FontStyle]::Bold)
+$title = [System.Drawing.Font]::new('Arial', 42, [System.Drawing.FontStyle]::Bold)
 $small = [System.Drawing.Font]::new('Arial', 15, [System.Drawing.FontStyle]::Bold)
 $body = [System.Drawing.Font]::new('Arial', 22, [System.Drawing.FontStyle]::Regular)
 $graphics.FillRectangle($coral, 68, 74, 54, 5)
 $graphics.DrawString('FALCON / SYNTHESIS', $small, $blue, 68, 101)
-$graphics.DrawString("Trajectory Synthesis`nof a Falcon-Inspired`nFlapping Mechanism", $title, $ink, 62, 158)
+$graphics.DrawString("Coupled Wrist-Wingtip`nTrajectory Optimization`nof a Flapping-Wing Mechanism", $title, $ink, 62, 158)
 $graphics.DrawString('SUPPLEMENTARY MATERIALS  |  KHALIFA UNIVERSITY', $small, $ink, 70, 520)
 $graphics.DrawString('Flight  /  Reconstruction  /  Mechanism  /  Optimization', $body, $blue, 68, 558)
 

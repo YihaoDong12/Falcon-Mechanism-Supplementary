@@ -160,10 +160,10 @@ export default function Home() {
       <section className="hero" id="top">
         <div className="hero-ghost">FALCON</div>
         <div className="hero-copy">
-          <p className="eyebrow">SUPPLEMENTARY MATERIALS · JCDE · SYNCHRONIZED 25 AUG 2026</p>
-          <h1>Trajectory Synthesis of a<br/><em>Three-Joint, Five-DOF</em><br/>Falcon-Inspired Flapping Mechanism</h1>
-          <p className="dek">By sensitivity-partitioned CMA-ES and SQP. Confidence-weighted DeepLabCut observations are registered across views, anatomically corrected, and resampled on one shared phase coordinate before inverse synthesis by the analytical closed-loop mechanism.</p>
-          <div className="authors">Yihao Dong · Vladimir Parezanovic · Yusra Abdulrahman<br/><span>Aerospace Engineering Department · Khalifa University of Science and Technology</span></div>
+          <p className="eyebrow">SUPPLEMENTARY MATERIALS · JCDE · UPDATED 24 AUG 2026</p>
+          <h1>Coupled Wrist–Wingtip<br/><em>Trajectory Optimization</em><br/>of a Three-Joint Falcon-Inspired<br/>Flapping-Wing Mechanism</h1>
+          <p className="dek">This record links confidence-aware markerless tracking and reference-point-anchored cross-view correction to coupled wrist–wingtip mechanism optimization, deterministic candidate replay, and the periodic-L6 extension. The image-derived target is an effective pseudo-three-dimensional design reference rather than metrically calibrated biological ground truth.</p>
+          <div className="authors">Yihao Dong · Vladimir Parezanovic · Yusra Abdulrahman<br/><span>Khalifa University · Aerospace Engineering</span></div>
         </div>
         <div className="hero-media">
           <video src="media/web/flight-side.mp4" poster="media/web/flight-side.jpg" autoPlay muted loop playsInline controls />
@@ -173,7 +173,7 @@ export default function Home() {
       </section>
 
       <section className="paper-strip result-strip">
-        <b>4,669,502</b><p>Mechanisms evaluated</p><b>3,520,143</b><p>Rejected by full-cycle checks</p><b>39.04</b><p>Extended tip RMSE · mm</p><b>39.60</b><p>Extended wrist RMSE · mm</p>
+        <b>4,669,502</b><p>Base-run candidate evaluations</p><b>1,149,359</b><p>Sampled-phase feasible · 24.61%</p><b>45.49</b><p>Base coupled RMSE · mm</p><b>39.32</b><p>L6 coupled RMSE · mm · −13.56%</p>
       </section>
 
       <section className="chapter" id="s01">
@@ -185,21 +185,20 @@ export default function Home() {
       </section>
 
       <section className="chapter ink" id="s02">
-        <div className="section-head light"><p>02 — RECONSTRUCTION</p><h2>Markerless trajectory reconstruction</h2><span>DeepLabCut 标定与三维轨迹</span></div>
+        <div className="section-head light"><p>02 — DESIGN REFERENCE</p><h2>Construction of an effective cross-view design reference</h2><span>参考点矫正与跨视角设计参考</span></div>
         <div className="split-media dlc-pair">
           <MediaCard kicker="DLC / CAMERA A · FRONT" title="Front-view marker tracking" src="media/web/dlc-front.mp4" poster="media/web/dlc-front.jpg" />
           <MediaCard kicker="DLC / CAMERA B · SIDE" title="Side-view marker tracking" src="media/web/dlc-side.mp4" poster="media/web/dlc-side.jpg" playbackRate={0.2} />
         </div>
         <div className="curve-grid">
-          <div className="curve-copy"><span>COUPLED PHASE COORDINATE</span><h3>Wrist and wingtip trajectories are reconstructed at the same wingbeat phase.</h3><p>A shared six-dimensional arc-length coordinate preserves the simultaneity of the paired biological observations.</p></div>
+          <div className="curve-copy"><span>REFERENCE-POINT-ANCHORED REGISTRATION</span><h3>Wrist and wingtip targets are paired on a shared normalized wingbeat coordinate.</h3><p>Body-reference centering, wing-length scaling, confidence weighting, and one shared trajectory-space mapping regularize both endpoints. All 208 observations were retained; five were low-confidence and 38 were robustly downweighted. Because camera intrinsics, extrinsics, a common calibration object, and hardware synchronization were not recorded, the fitted mapping is not camera calibration and equal normalized phase does not establish identical exposure time. The 0.11-wing-length anatomical correction is a regularization magnitude, not reconstruction accuracy.</p></div>
           <div className="trajectory-views">
-            <MediaCard kicker="ORTHOGRAPHIC / X–Z" title="Front view" src="media/web/trajectory-front.mp4?v=2" poster="media/web/trajectory-front.jpg?v=2" />
-            <MediaCard kicker="ORTHOGRAPHIC / Y–Z" title="Side view" src="media/web/trajectory-side.mp4?v=2" poster="media/web/trajectory-side.jpg?v=2" />
-            <MediaCard kicker="ORTHOGRAPHIC / X–Y" title="Top view" src="media/web/trajectory-top.mp4?v=2" poster="media/web/trajectory-top.jpg?v=2" />
-            <MediaCard kicker="ORTHOGRAPHIC / X–Y–Z" title="Oblique 3D view" src="media/web/trajectory-oblique.mp4?v=2" poster="media/web/trajectory-oblique.jpg?v=2" />
+            <MediaCard kicker="ORTHOGRAPHIC / X–Z" title="Front view" src="media/web/trajectory-front.mp4?v=3" poster="media/web/trajectory-front.jpg?v=3" />
+            <MediaCard kicker="ORTHOGRAPHIC / Y–Z" title="Side view" src="media/web/trajectory-side.mp4?v=3" poster="media/web/trajectory-side.jpg?v=3" />
+            <MediaCard kicker="ORTHOGRAPHIC / X–Y" title="Top view" src="media/web/trajectory-top.mp4?v=3" poster="media/web/trajectory-top.jpg?v=3" />
+            <MediaCard kicker="ORTHOGRAPHIC / X–Y–Z" title="Effective pseudo-3D view" src="media/web/trajectory-oblique.mp4?v=3" poster="media/web/trajectory-oblique.jpg?v=3" />
           </div>
         </div>
-        <p className="chapter-note light-note">The cameras were neither calibrated nor synchronized and are therefore treated as independent views rather than a stereo pair. Confidence-aware regularization, effective cross-view registration, anatomical correction, and equal-arc phase resampling construct the paired target.</p>
       </section>
 
       <section className="chapter" id="s03">
@@ -226,18 +225,17 @@ export default function Home() {
         <div className="optimization-stats">
           <div><b>6,507</b><span>CMA-ES generations</span></div><div><b>639</b><span>Split decisions</span></div><div><b>340</b><span>Executed partitions</span></div><div><b>51 / 51</b><span>Accepted SQP calls</span></div>
         </div>
-        <p className="method-note"><b>Method note.</b> Sensitivity screening partitions influential directions; regional CMA-ES explores correlated feasible regions; SQP refines candidates that pass every full-cycle closure and continuity check. The recorded run contained 19 outer stagnation restarts, with the verified event identified before the first restart.</p>
+        <p className="method-note"><b>Method note.</b> Sensitivity screening, regional CMA-ES, and SQP form one practical search workflow. In the archived base run, 4,669,502 candidates were evaluated and 1,149,359 (24.61%) passed closure, continuity, and bound checks at 76 sampled phases. This does not establish between-sample, collision, structural, dynamic, or actuator feasibility. No repeated equal-budget optimizer baselines were run, so optimizer superiority and global optimality are not claimed.</p>
       </section>
 
       <section className="chapter result" id="s05">
-        <div className="section-head light"><p>05 — SYNTHESIZED MOTION</p><h2>Verified kinematics and periodic-L6 extension</h2><span>基础事件与扩展结果</span></div>
+        <div className="section-head light"><p>05 — SYNTHESIZED MOTION</p><h2>Replayed kinematic comparison and periodic-L6 extension</h2><span>候选解重放与扩展结果</span></div>
         <div className="result-stage">
           <video src="media/web/optimized-mechanism.mp4" poster="media/web/optimized-mechanism.jpg" autoPlay muted loop playsInline controls preload="metadata" />
-          <div className="result-caption"><span>54D VERIFIED BASE EVENT</span><h3>Generated wrist and wingtip trajectories versus biological targets</h3><p>The 60-second orbit records the replayable 54-dimensional event before the additional periodic-link study. It reports the Point-B path and the periodic L3 and L8 inputs over one complete phase cycle.</p><dl><div><dt>Tip RMSE</dt><dd>45.43 mm</dd></div><div><dt>Wrist RMSE</dt><dd>45.56 mm</dd></div><div><dt>Replay error</dt><dd>≤ 6.82 × 10⁻¹³</dd></div></dl></div>
+          <div className="result-caption"><span>DETERMINISTIC BASE-CANDIDATE REPLAY</span><h3>Generated wrist and wingtip trajectories versus the fixed design reference</h3><p>The archived 54-variable candidate is deterministically replayable, but the original launcher did not write a clean terminal state or final-checkpoint hash. The archive therefore supports this selected candidate, not a completed baseline run or a global optimum.</p><dl><div><dt>Tip RMSE</dt><dd>45.43 mm</dd></div><div><dt>Wrist RMSE</dt><dd>45.56 mm</dd></div><div><dt>Coupled RMSE</dt><dd>45.49 mm</dd></div><div><dt>Replay difference</dt><dd>≤ 6.82 × 10⁻¹³</dd></div></dl></div>
         </div>
-        <p className="method-note result-note"><b>Residual diagnosis.</b> The generated wingtip retained the large-scale sweep, while the wrist trajectory-plane normal differed from the target by 53.06°. Point B, L3 and L8 remained continuous; their optimized ranges were 11.97–72.53 mm in By, −50.90–17.83 mm in Bz, 244.59–264.18 mm for L3, and 200.01–234.88 mm for L8. The mismatch is therefore attributed to limited relative wrist–wingtip motion authority rather than a phase discontinuity.</p>
         <div className="extension-result">
-          <div className="extension-summary"><div><span>PERIODIC-L6 EXTENSION</span><h3>A short additional stroke reduces the coupled residual.</h3><p>Equal-budget screening identified L6 as the strongest of five tested single-link extensions. Joint reoptimization reduced the coupled RMSE from 45.49 to 39.32 mm while preserving continuous full-cycle assembly. The gain belongs to the enlarged design space rather than to L6 in isolation.</p></div><dl><div><dt>Coupled RMSE</dt><dd>39.32 mm</dd></div><div><dt>Reduction</dt><dd>13.56%</dd></div><div><dt>L6 range</dt><dd>0.85 mm</dd></div><div><dt>Selected links</dt><dd>1 of 5</dd></div></dl></div>
+          <div className="extension-summary"><div><span>PERIODIC-L6 EXTENSION</span><h3>A short additional stroke reduces the observed coupled residual.</h3><p>L6 produced the lowest observed coupled RMSE in one equal-budget five-link screen, but L5 and L7 were within 0.10 and 0.08 mm and were not statistically distinguishable. After all variables were jointly reoptimized, coupled RMSE decreased from 45.49 to 39.32 mm (13.56%). Endpoint percentiles and maxima improved, but wrist-plane mismatch increased from 53.06° to 80.38°. The completed run exited with code 0; its separate 39.69 mm audit objective includes a 0.306 mm stutter penalty. The gain cannot be attributed causally to L6 alone.</p></div><dl><div><dt>Coupled RMSE</dt><dd>39.32 mm</dd></div><div><dt>Reduction</dt><dd>6.17 mm · 13.56%</dd></div><div><dt>L6 peak-to-peak stroke</dt><dd>0.85 mm</dd></div><div><dt>Audit objective</dt><dd>39.69 mm</dd></div></dl></div>
           <figure><img src="media/periodic-l6-extension.png" alt="Periodic L6 screening, convergence, phase-resolved distance, optimized length, and mechanism states"/><figcaption><b>EXTENDED DESIGN SPACE</b><span>Link screening, endpoint convergence, phase-resolved improvement, periodic L6 law, and ten mechanism states.</span></figcaption></figure>
         </div>
       </section>
@@ -245,8 +243,8 @@ export default function Home() {
       <section className="chapter paper" id="s06">
         <div className="section-head"><p>06 — ARTICLE</p><h2>Manuscript and appendices</h2><span>全文、摘要与章节</span></div>
         <div className="abstract-grid">
-          <div><span>ABSTRACT · UPDATED MANUSCRIPT</span><p>Bird wings coordinate rotary joint motion and muscle-driven shortening to generate wrist and wingtip trajectories that differ in spatial extent and orientation. Reproducing this paired motion with few periodic inputs creates a high-dimensional linkage-synthesis problem subject to full-cycle closure. Here we combine markerless reconstruction of falcon flight with inverse synthesis of a three-joint, five-degree-of-freedom mechanism. Confidence-weighted DeepLabCut observations were registered across views, anatomically corrected, and resampled on a shared phase coordinate. An analytical closed-loop model mapped bounded geometry and actuation to both trajectories. Sensitivity analysis selected engineerable periodic translations, sensitivity-guided partitioning localized responsive regions, regional CMA-ES explored correlated feasible directions, and SQP refined feasible basins. The search produced a replayable mechanism that captured the paired motion envelope, and periodic variation of one additional link further reduced the residual. The remaining mismatch was dominated by insufficient relative wrist–wingtip motion authority rather than phase discontinuity. These findings show that limited muscle-inspired translation can complement rotary actuation in compact flapping mechanisms, while same-phase evaluation and feasibility-aware search can resolve the resulting coupled inverse problem. Structural, aerodynamic, and flight validation remains necessary.</p></div>
-          <ol>{["Introduction", "Problem formulation and research framework", "Preprocessing of biological flight trajectories", "Biologically inspired hybrid optimization method", "Results and discussion", "Conclusions and outlook", "Replication of results", "Appendix A: analytical reconstruction", "Appendix B: optimization domain"].map((x, i) => <li key={x}><b>{String(i + 1).padStart(2, "0")}</b>{x}</li>)}</ol>
+          <div><span>SUMMARY · UPDATED MANUSCRIPT</span><p>Compact flapping mechanisms must reproduce coordinated wrist and wingtip motion with few periodic inputs under sampled-phase closure constraints. This study constructs an effective pseudo-three-dimensional design reference from two uncalibrated and unsynchronized falcon recordings. Body-reference centering, wing-length scaling, confidence-weighted smoothing, a shared trajectory-space registration, and wrist–tip length regularization improve cross-view consistency; the fitted mapping is not a camera calibration and the target is not metric three-dimensional ground truth. A three-joint analytical mechanism is optimized against both endpoints using sensitivity-guided partitioning, regional CMA-ES, and SQP. The archived base candidate gives tip, wrist, and coupled RMSEs of 45.43, 45.56, and 45.49 mm. Reoptimization with a three-harmonic periodic L6 input gives 39.04, 39.60, and 39.32 mm, reducing coupled RMSE by 6.17 mm (13.56%). These results constitute a reproducible kinematic case study; they do not establish optimizer superiority, a universal global optimum, or structural, aerodynamic, actuator, and flight performance.</p></div>
+          <ol>{["Introduction", "Problem formulation & research framework", "Construction of an effective cross-view design reference", "Sensitivity-partitioned optimization", "Base replay, residual diagnostics & periodic L6", "Conclusions, evidence boundary & outlook", "Replication and run status", "Appendices: model & optimization domain"].map((x, i) => <li key={x}><b>{String(i + 1).padStart(2, "0")}</b>{x}</li>)}</ol>
         </div>
         <div className="paper-actions"><button onClick={() => setPaperOpen(!paperOpen)}>{paperOpen ? "Close embedded paper" : "Open paper in this window"}</button><a href="media/manuscript.pdf" download>Download PDF ↓</a></div>
         {paperOpen && <iframe className="pdf-frame" src="media/manuscript.pdf" title="Complete research paper" />}
@@ -254,14 +252,14 @@ export default function Home() {
 
       <section className="chapter reproducibility" id="s07">
         <div className="section-head"><p>07 — REPRODUCIBILITY</p><h2>Code and data availability</h2><span>代码、原始数据与验证记录</span></div>
-        <div className="repro-intro"><p>The manuscript record supports event-level replay at evaluation 1,074,004 and does not claim a finalized terminal checkpoint or universal global optimum. The supplementary archive separately preserves that event, a later independently audited 12-hour no-anchor cold start, and the periodic-L6 extension.</p><a href="reproducibility/README.md" target="_blank">Read archive guide ↗</a></div>
+        <div className="repro-intro"><p>The archive separates the selected 54-variable base candidate at evaluation 1,074,004 from the later periodic-L6 run. Base artifacts support deterministic candidate-level replay, but the original launcher did not write a clean terminal state or final-checkpoint hash. The L6 run completed with exit code 0. A separate seed-20260888 package documents an independently audited 12-hour no-anchor cold start; it is supplementary evidence, not an equal-budget optimizer baseline.</p><a href="reproducibility/README.md" target="_blank">Read archive guide ↗</a></div>
         <div className="download-grid">
           <DownloadItem href="reproducibility/model/fourbar3d_python.py" label="PYTHON · MODEL" title="Analytical closed-loop mechanism" meta="Three-dimensional sequential mechanism solver" />
           <DownloadItem href="reproducibility/model/fourbar_optimization.py" label="PYTHON · OPTIMIZATION" title="Optimization problem definition" meta="Bounds, feasibility contract, and paired objective" />
           <DownloadItem href="reproducibility/data/optimization_input.json" label="JSON · CONTRACT" title="Frozen 54-variable input" meta="Strict initialized equal-arc optimization contract" />
           <DownloadItem href="reproducibility/data/target_source_workbook.xlsx" label="XLSX · RAW SOURCE" title="Target source workbook" meta="Reconstruction source with initialization record" />
           <DownloadItem href="reproducibility/data/final_variables_and_bounds.csv" label="CSV · RESULT" title="Final variables and bounds" meta="Replayed event vector with engineering limits" />
-          <DownloadItem href="reproducibility/data/inverse_rotated_strict_trajectories.csv" label="CSV · TRAJECTORIES" title="Strict same-phase trajectories" meta="Generated and target wrist / wingtip coordinates" />
+          <DownloadItem href="reproducibility/data/inverse_rotated_strict_trajectories.csv" label="CSV · TRAJECTORIES" title="Normalized-phase endpoint trajectories" meta="Generated and design-reference wrist / wingtip coordinates" />
           <DownloadItem href="reproducibility/data/cma_generations.csv" label="CSV · HISTORY" title="CMA-ES generation record" meta="6,507 generations and candidate statistics" />
           <DownloadItem href="reproducibility/data/partition_splits.csv" label="CSV · PARTITIONS" title="Sensitivity split history" meta="Resolved regional split decisions" />
           <DownloadItem href="reproducibility/data/slsqp_calls.csv" label="CSV · LOCAL SEARCH" title="Accepted SQP calls" meta="Event-level local refinement history" />
@@ -277,12 +275,14 @@ export default function Home() {
         <div className="download-grid extension-downloads">
           <DownloadItem href="reproducibility/l6_extension/model/fourbar_optimization.py" label="PYTHON · EXTENDED MODEL" title="Periodic-link optimization model" meta="L6 Fourier law, bounds, feasibility, and paired objective" />
           <DownloadItem href="reproducibility/l6_extension/input/optimization_input.json" label="JSON · EXTENDED CONTRACT" title="Periodic-L6 input contract" meta="Frozen configuration used for link screening and reoptimization" />
-          <DownloadItem href="reproducibility/l6_extension/results/best_event.json" label="JSON · EXTENDED RESULT" title="Winning L6 event" meta="Replayed design vector and final metrics" />
-          <DownloadItem href="reproducibility/l6_extension/results/phasewise_replay.csv" label="CSV · PHASEWISE REPLAY" title="Extended trajectory replay" meta="Target, generated endpoints, and phase-resolved distances" />
+          <DownloadItem href="reproducibility/l6_extension/results/best_event.json" label="JSON · EXTENDED RESULT" title="Lowest-observed L6 candidate" meta="Completed-run design vector and final metrics" />
+          <DownloadItem href="reproducibility/l6_extension/results/phasewise_replay.csv" label="CSV · PHASEWISE REPLAY" title="Extended trajectory replay" meta="Design-reference and generated endpoints with phase-resolved distances" />
           <DownloadItem href="reproducibility/l6_extension/results/link_screening_comparison.csv" label="CSV · LINK SCREENING" title="Five-link comparison" meta="Equal-budget results supporting selection of L6" />
           <DownloadItem href="reproducibility/l6_extension/results/independent_replay_audit.json" label="JSON · AUDIT" title="Independent extension audit" meta="Replay checks for the reported extended result" />
         </div>
-        <p className="archive-note"><b>Evidence boundary.</b> The legacy package supports the selected 54-dimensional event, while the seed-20260888 package supports a complete independent 12-hour cold start and terminal-checkpoint replay. Its terminal formal score was 47.824 mm versus 45.813 mm in the original report, reproducing the same performance regime without reproducing the same stochastic path. Neither result satisfies simultaneous Tip and Wrist RMSE below 25 mm. Structural, aerodynamic, and flight validation remain future work.</p>
+        <p className="archive-note"><b>Pairing semantics.</b> In the frozen contract, the historical <code>same_time</code> wording denotes retained wrist–tip index pairing on one normalized phase coordinate; it is not evidence of synchronized camera exposures. The archived contract, numerical target coordinates, and published source hashes remain unchanged.</p>
+        <p className="archive-note"><b>Independent cold start.</b> Seed 20260888 reached a terminal formal score of 47.824 mm versus 45.813 mm in the original report, reproducing the same approximate 45–48 mm regime without reproducing the same stochastic path. Neither result has Tip and Wrist simultaneously below 25 mm.</p>
+        <p className="archive-note"><b>Evidence boundary.</b> This is a single-cycle, image-derived kinematic study based on uncalibrated and unsynchronized views. The 0.11-wing-length value is an imposed anatomical-regularization displacement, not measurement uncertainty. Optimization evidence comes from archived within-run histories without repeated-seed statistics, and feasibility is checked only at sampled phases. The present archive does not validate between-sample collision freedom, actuator force or synchronization, manufacturing tolerances, structural loads, aerodynamics, free flight, or cross-individual generalization.</p>
       </section>
 
       <footer><div className="brand"><span>FW</span><b>FALCON / SYNTHESIS</b></div><p>Paper, videos, optimization evidence, code, and source data · Khalifa University · 2026</p><a href="#top">BACK TO TOP ↑</a></footer>

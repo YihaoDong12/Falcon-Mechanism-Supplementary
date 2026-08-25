@@ -7,8 +7,8 @@
 | 猎隼飞行前视 | `01_flight/front/` | `source.mp4` |
 | 猎隼飞行后视 | `01_flight/rear/` | `source.mp4` |
 | 猎隼飞行侧视 | `01_flight/side/` | `source.mp4` |
-| DLC 前视标定 | `02_dlc/front/` | `source.mp4` |
-| DLC 侧视标定 | `02_dlc/side/` | `source.mp4` |
+| DLC 前视跟踪 | `02_dlc/front/` | `source.mp4` |
+| DLC 侧视跟踪 | `02_dlc/side/` | `source.mp4` |
 | 机构多视角运动 | `03_mechanism/` | `source.mp4` |
 | 机构组成与静态图 | `03_mechanism/` | PNG/TIFF/PDF 源文件 |
 | PCA、CMA-ES 与目标函数迭代动画 | `04_optimization/convergence/` | `source.mp4` |
