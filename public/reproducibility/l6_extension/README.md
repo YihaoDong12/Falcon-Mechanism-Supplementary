@@ -11,5 +11,14 @@ This package supports the periodic-L6 extension reported in the updated manuscri
 - `results/formal_best_history.csv`: formal incumbent history.
 - `results/link_screening_comparison.csv`: equal-budget comparison of the five tested links.
 - `results/independent_replay_audit.json`: independent replay checks.
+- `results/l6_mechanism_replay.npz`: compact 76-phase node, endpoint, target, link, and L6 arrays used by the three-view replay.
+- `code/build_l6_videos.py`: Python source for the time-resolved evidence video and the synchronized orthographic mechanism video.
+- `figures/`: editable SVG end frames for both videos.
+
+From the website repository root, rebuild both MP4 files and posters with:
+
+```powershell
+py public/reproducibility/l6_extension/code/build_l6_videos.py
+```
 
 The completed extension run exited with code 0 and reached wingtip, wrist, and coupled RMSE values of 39.04, 39.60, and 39.32 mm. Its separate audit objective was 39.69 mm, including a 0.306 mm stutter penalty. The optimized L6 law spanned 246.32–247.17 mm, a 0.85 mm peak-to-peak stroke. L5 and L7 finished within 0.10 and 0.08 mm of L6 in the single equal-budget screen, so no statistical ranking is claimed without repeated seeds. Because all coordinates were reoptimized after introducing periodic L6, the reported gain belongs to the enlarged design space and is not an isolated causal effect of L6.
