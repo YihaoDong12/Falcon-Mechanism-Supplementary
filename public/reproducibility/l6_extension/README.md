@@ -21,4 +21,12 @@ From the website repository root, rebuild both MP4 files and posters with:
 py public/reproducibility/l6_extension/code/build_l6_videos.py
 ```
 
+The three-view video applies one explicitly labelled display-only adjustment:
+O-P-Q remains collinear with `OP=PQ`, while `QO` is compacted to 30 mm
+(`QP=OP=15 mm`) and S/T are reconstructed along the corresponding W-O/W-P
+rays. This adjustment changes only the rendered O/P/S/T positions. It does not
+modify the archived replay arrays, optimization model, L6 law, wrist/wingtip
+paths, target paths, or reported metrics. Rebuild only this video with
+`--only mechanism`.
+
 The completed extension run exited with code 0 and reached wingtip, wrist, and coupled RMSE values of 39.04, 39.60, and 39.32 mm. Its separate audit objective was 39.69 mm, including a 0.306 mm stutter penalty. The optimized L6 law spanned 246.32–247.17 mm, a 0.85 mm peak-to-peak stroke. L5 and L7 finished within 0.10 and 0.08 mm of L6 in the single equal-budget screen, so no statistical ranking is claimed without repeated seeds. Because all coordinates were reoptimized after introducing periodic L6, the reported gain belongs to the enlarged design space and is not an isolated causal effect of L6.

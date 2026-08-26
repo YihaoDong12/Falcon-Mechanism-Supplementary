@@ -58,6 +58,7 @@ CONSTRUCTION_LINKS = (("J", "O"),)
 EXTENSION_LINKS = (("W", "S"), ("W", "T"), ("W", "U"))
 L6_LINK = ("F", "L")
 EXCLUDED_NODES = {"R", "V", "X", "Y", "Z"}
+DISPLAY_QO_MM = 30.0
 
 
 def read_csv(path: Path) -> list[dict[str, str]]:
@@ -259,6 +260,45 @@ def padded_limits(values: np.ndarray, padding: float = 0.07) -> tuple[float, flo
     return lo - padding * span, hi + padding * span
 
 
+def compact_wrist_display_geometry(
+    source_nodes: np.ndarray,
+    qo_mm: float = DISPLAY_QO_MM,
+) -> np.ndarray:
+    """Move only the displayed O/P/S/T nodes closer to Q.
+
+    The optimized mechanism, wrist/wingtip paths, and archived replay arrays are
+    not changed.  O-P-Q remains collinear with OP=PQ, so QO=30 mm implies
+    QP=OP=15 mm.  S and T are then reconstructed on the W-O and W-P rays using
+    the archived W-U extension length.
+    """
+    nodes = np.asarray(source_nodes, dtype=float).copy()
+    half_qo = 0.5 * float(qo_mm)
+    for frame in range(len(nodes)):
+        q = nodes[frame, IDX["Q"]]
+        w = nodes[frame, IDX["W"]]
+        q_to_o = nodes[frame, IDX["O"]] - q
+        norm_qo = float(np.linalg.norm(q_to_o))
+        if norm_qo <= 1e-12:
+            raise ValueError("Cannot compact display geometry because Q and O coincide.")
+        spine = q_to_o / norm_qo
+        o = q + float(qo_mm) * spine
+        p = q + half_qo * spine
+        extension_length = float(np.linalg.norm(nodes[frame, IDX["U"]] - w))
+
+        def ray_endpoint(guide: np.ndarray) -> np.ndarray:
+            direction = guide - w
+            length = float(np.linalg.norm(direction))
+            if length <= 1e-12:
+                raise ValueError("Cannot construct a display ray through W.")
+            return w + extension_length * direction / length
+
+        nodes[frame, IDX["O"]] = o
+        nodes[frame, IDX["P"]] = p
+        nodes[frame, IDX["S"]] = ray_endpoint(o)
+        nodes[frame, IDX["T"]] = ray_endpoint(p)
+    return nodes
+
+
 def build_mechanism_video(
     arrays: dict[str, np.ndarray],
     media_dir: Path,
@@ -266,7 +306,8 @@ def build_mechanism_video(
     ffmpeg_path: Path,
     fps: int,
 ) -> None:
-    nodes = np.asarray(arrays["nodes"], dtype=float)
+    archived_nodes = np.asarray(arrays["nodes"], dtype=float)
+    nodes = compact_wrist_display_geometry(archived_nodes)
     generated_tip = np.asarray(arrays["tip"], dtype=float)
     generated_wrist = np.asarray(arrays["wrist"], dtype=float)
     target_tip = np.asarray(arrays["target_tip"], dtype=float)
@@ -281,6 +322,15 @@ def build_mechanism_video(
     fig.text(0.055, 0.895, "Slow-motion orthographic replay with paired target and generated paths", color=INK, fontsize=22, fontweight="bold")
     phase_text = fig.text(0.985, 0.94, "", ha="right", color=BLUE, fontsize=12, fontweight="bold")
     l6_text = fig.text(0.985, 0.895, "", ha="right", color=GOLD, fontsize=12, fontweight="bold")
+    fig.text(
+        0.985,
+        0.855,
+        "DISPLAY GEOMETRY  ·  QO 30 mm  ·  QP = OP 15 mm",
+        ha="right",
+        color=MUTED,
+        fontsize=9.5,
+        fontweight="bold",
+    )
 
     projections = (
         (0, 2, "FRONT VIEW", "x (mm)", "z (mm)"),
@@ -432,6 +482,7 @@ def main() -> None:
     public_archive = repository / "public" / "reproducibility" / "l6_extension" / "results" / "l6_mechanism_replay.npz"
     parser.add_argument("--source-npz", type=Path, default=public_archive)
     parser.add_argument("--fps", type=int, default=15)
+    parser.add_argument("--only", choices=("all", "curves", "mechanism"), default="all")
     parser.add_argument(
         "--ffmpeg",
         type=Path,
@@ -448,8 +499,10 @@ def main() -> None:
     media_dir = repository / "public" / "media" / "web"
     figure_dir = repository / "public" / "reproducibility" / "l6_extension" / "figures"
     arrays = normalize_replay_archive(args.source_npz.resolve(), public_archive)
-    build_curve_video(repository, media_dir, figure_dir, args.ffmpeg.resolve(), args.fps)
-    build_mechanism_video(arrays, media_dir, figure_dir, args.ffmpeg.resolve(), args.fps)
+    if args.only in {"all", "curves"}:
+        build_curve_video(repository, media_dir, figure_dir, args.ffmpeg.resolve(), args.fps)
+    if args.only in {"all", "mechanism"}:
+        build_mechanism_video(arrays, media_dir, figure_dir, args.ffmpeg.resolve(), args.fps)
 
 
 if __name__ == "__main__":
