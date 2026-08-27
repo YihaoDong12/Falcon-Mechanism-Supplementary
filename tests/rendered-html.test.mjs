@@ -31,7 +31,7 @@ test("server-renders the complete supplementary archive", async () => {
   assert.match(response.headers.get("content-type") ?? "", /^text\/html\b/i);
 
   const html = await response.text();
-  assert.match(html, /<title>Trajectory Synthesis of a Three-Joint, Five-DOF Falcon-Inspired Flapping Mechanism by Sensitivity-Partitioned CMA-ES and SQP<\/title>/i);
+  assert.match(html, /<title>Coupled Wrist.Wingtip Path Synthesis for a Three-Joint Falcon-Inspired Flapping-Wing Mechanism<\/title>/i);
   assert.match(html, /UPDATED 27 AUG 2026/);
   assert.match(html, /media\/web\/optimization-convergence\.mp4/);
   assert.match(html, /media\/web\/optimized-mechanism\.mp4/);
@@ -58,7 +58,9 @@ test("server-renders the complete supplementary archive", async () => {
   assert.doesNotMatch(html, /<img[^>]+media\/periodic-l6-extension\.png/i);
   assert.match(html, /Passed all sampled phases/);
   assert.match(html, /effective cross-view design reference/i);
-  assert.match(html, /Equal normalized phase does not establish identical exposure time/i);
+  assert.match(html, /independent coupled arc-length reparameterization/i);
+  assert.match(html, /wrist-plane mismatch increased from 53\.06° to 80\.38°/i);
+  assert.match(html, /not calibrated stereo motion or a physical-time trajectory/i);
   assert.doesNotMatch(html, /preserves the simultaneity/i);
   assert.doesNotMatch(html, /DeepLabCut 标定与三维轨迹/);
   assert.doesNotMatch(html, /L6 as the strongest/i);

@@ -1,6 +1,6 @@
 # Falcon Supplementary Website
 
-《Coupled Wrist–Wingtip Trajectory Optimization of a Three-Joint Falcon-Inspired Flapping-Wing Mechanism》的独立补充材料网站。
+《Coupled Wrist–Wingtip Path Synthesis for a Three-Joint Falcon-Inspired Flapping-Wing Mechanism》的独立补充材料网站。
 
 ## 内容结构
 
