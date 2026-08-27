@@ -91,7 +91,13 @@ test("ships the paper, scientific videos, and replay data", async () => {
   assert.ok(variablesVideoInfo.size > 1_000_000);
   assert.ok(resultVideoInfo.size > 1_000_000);
   assert.match(page, /evaluation 1,074,004/);
-  assert.match(page, /6,507 generations/);
+  assert.match(page, /34\.84%/);
+  assert.match(page, /16\.90%/);
+  assert.match(page, /84\.99%/);
+  assert.match(page, /98\.64%/);
+  assert.match(page, /114\.84 mm/);
+  assert.match(page, /Shared-registration ablation/i);
+  assert.doesNotMatch(page, /6,507|region 208|639 split decisions/i);
   assert.match(layout, /periodic-L6 extension/);
 
   await Promise.all([

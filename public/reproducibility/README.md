@@ -10,11 +10,10 @@ The root `model/` and `data/` directories contain the analytical mechanism, opti
 - Candidate evaluations: `4,669,502`
 - Candidates passing every sampled-phase check: `1,149,359` (`24.61%`)
 - Rejected candidates: `3,520,143`
-- CMA-ES generations: `6,507`
-- Split decisions / executed partitions: `639 / 340`
-- Accepted SQP refinements: `51`
-- Outer restarts: `19`
-- Best formal event: evaluation `1,074,004`, SQP refinement round `18`, region `208`
+- Main CMA-ES / backtracking feasibility: `34.84% / 16.90%`
+- Split-probe / internal-SQP feasibility: `84.99% / 98.64%`
+- Accepted SQP call-level reduction: `114.84 mm` accumulated across distinct regional starts
+- Lowest archived candidate: evaluation `1,074,004`, SQP refinement round `18`
 - Tip / Wrist / coupled RMSE: `45.43 / 45.56 / 45.49 mm`
 - Maximum independent replay difference: `6.82e-13`
 
@@ -29,9 +28,9 @@ The evidence is event-level. The original launcher recorded a failed status with
 - `data/target_initialized_equal_arc_76_mm.csv`: initialized 76-phase cross-view design reference.
 - `data/final_variables_and_bounds.csv`: verified event variables and bounds.
 - `data/inverse_rotated_strict_trajectories.csv`: design-reference and generated wrist/wingtip trajectories.
-- `data/cma_generations.csv`: 6,507-generation manuscript-run history.
-- `data/partition_splits.csv`: 340 executed sensitivity partitions.
-- `data/slsqp_calls.csv`: 51 accepted SQP refinements.
+- `data/cma_generations.csv`: archived generation-level candidate and incumbent statistics.
+- `data/partition_splits.csv`: archived sensitivity-partition history.
+- `data/slsqp_calls.csv`: archived SQP call history.
 - `data/sha256_manifest.json`: hashes for the frozen root exports.
 
 The contract's historical `same_time` wording denotes retained wrist-tip index pairing on one normalized phase coordinate. It is not evidence of hardware synchronization, a common camera exposure instant, or metric stereo reconstruction.
