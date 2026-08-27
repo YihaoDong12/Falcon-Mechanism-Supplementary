@@ -31,10 +31,12 @@ test("server-renders the complete supplementary archive", async () => {
   assert.match(response.headers.get("content-type") ?? "", /^text\/html\b/i);
 
   const html = await response.text();
-  assert.match(html, /<title>Coupled Wrist.Wingtip Trajectory Optimization of a Three-Joint Falcon-Inspired Flapping-Wing Mechanism<\/title>/i);
-  assert.match(html, /UPDATED 24 AUG 2026/);
+  assert.match(html, /<title>Trajectory Synthesis of a Three-Joint, Five-DOF Falcon-Inspired Flapping Mechanism by Sensitivity-Partitioned CMA-ES and SQP<\/title>/i);
+  assert.match(html, /UPDATED 27 AUG 2026/);
   assert.match(html, /media\/web\/optimization-convergence\.mp4/);
   assert.match(html, /media\/web\/optimized-mechanism\.mp4/);
+  assert.match(html, /media\/web\/l6-curves-evolution\.mp4/);
+  assert.match(html, /media\/web\/l6-mechanism-three-view\.mp4/);
   assert.equal((html.match(/media\/web\/optimized-mechanism\.mp4/g) ?? []).length, 1);
   assert.equal((html.match(/media\/web\/flight-side\.mp4/g) ?? []).length, 1);
   assert.match(html, /media\/web\/dlc-side\.mp4/);
@@ -46,15 +48,16 @@ test("server-renders the complete supplementary archive", async () => {
   assert.match(html, /media\/web\/trajectory-oblique\.mp4/);
   assert.match(html, /4,669,502/);
   assert.match(html, /1,149,359/);
+  assert.match(html, /3,520,143/);
   assert.match(html, /39\.04/);
   assert.match(html, /39\.60/);
   assert.match(html, /39\.32 mm/);
   assert.match(html, /13\.56%/);
   assert.match(html, /media\/mechanism\.png/);
   assert.match(html, /media\/optimization-framework\.png/);
-  assert.match(html, /media\/periodic-l6-extension\.png/);
-  assert.match(html, /Sampled-phase feasible/);
-  assert.match(html, /effective pseudo-three-dimensional design reference/i);
+  assert.doesNotMatch(html, /<img[^>]+media\/periodic-l6-extension\.png/i);
+  assert.match(html, /Passed all sampled phases/);
+  assert.match(html, /effective cross-view design reference/i);
   assert.match(html, /Equal normalized phase does not establish identical exposure time/i);
   assert.doesNotMatch(html, /preserves the simultaneity/i);
   assert.doesNotMatch(html, /DeepLabCut 标定与三维轨迹/);
@@ -66,6 +69,8 @@ test("server-renders the complete supplementary archive", async () => {
   assert.match(html, /07 — REPRODUCIBILITY/);
   assert.match(html, /reproducibility\/data\/cma_generations\.csv/);
   assert.match(html, /reproducibility\/l6_extension\/results\/phasewise_replay\.csv/);
+  assert.match(html, /reproducibility\/l6_extension\/results\/l6_mechanism_replay\.npz/);
+  assert.match(html, /reproducibility\/l6_extension\/code\/build_l6_videos\.py/);
   assert.doesNotMatch(html, /codex-preview|loading skeleton/i);
 });
 
@@ -103,6 +108,10 @@ test("ships the paper, scientific videos, and replay data", async () => {
     access(new URL("public/reproducibility/l6_extension/input/optimization_input.json", templateRoot)),
     access(new URL("public/reproducibility/l6_extension/results/phasewise_replay.csv", templateRoot)),
     access(new URL("public/reproducibility/l6_extension/results/independent_replay_audit.json", templateRoot)),
+    access(new URL("public/reproducibility/l6_extension/results/l6_mechanism_replay.npz", templateRoot)),
+    access(new URL("public/reproducibility/l6_extension/code/build_l6_videos.py", templateRoot)),
+    access(new URL("public/media/web/l6-curves-evolution.mp4", templateRoot)),
+    access(new URL("public/media/web/l6-mechanism-three-view.mp4", templateRoot)),
     access(new URL("public/reproducibility/cold_start_12h_seed20260888/run_cold_start_12h.ps1", templateRoot)),
     access(new URL("public/reproducibility/cold_start_12h_seed20260888/report/original_model_12h_reproducibility_report_zh.pdf", templateRoot)),
     access(new URL("public/reproducibility/cold_start_12h_seed20260888/qa/machine_readable_qa.json", templateRoot)),

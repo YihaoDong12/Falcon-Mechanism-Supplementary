@@ -1,36 +1,49 @@
 # Reproducibility archive
 
-This archive separates three evidence levels: the normalized-phase base candidate selected at evaluation 1,074,004, the completed periodic-L6 extension, and a separate independently audited 12-hour no-anchor cold start.
+This archive separates three evidence levels: the original manuscript-run event, the completed periodic-L6 extension, and a separate independently audited seed-20260888 cold start.
 
-## Contents
+## Original manuscript-run event
+
+The root `model/` and `data/` directories contain the analytical mechanism, optimization contract, biological target, selected event vector, paired trajectories, bounds, and within-run histories reported in the updated manuscript.
+
+- Runtime: `12.00 h`
+- Candidate evaluations: `4,669,502`
+- Candidates passing every sampled-phase check: `1,149,359` (`24.61%`)
+- Rejected candidates: `3,520,143`
+- CMA-ES generations: `6,507`
+- Split decisions / executed partitions: `639 / 340`
+- Accepted SQP refinements: `51`
+- Outer restarts: `19`
+- Best formal event: evaluation `1,074,004`, SQP refinement round `18`, region `208`
+- Tip / Wrist / coupled RMSE: `45.43 / 45.56 / 45.49 mm`
+- Maximum independent replay difference: `6.82e-13`
+
+The evidence is event-level. The original launcher recorded a failed status without an exit code and did not complete run-level finalization. Therefore, the archive does not claim an original-run final checkpoint or final-checkpoint hash.
+
+### Root contents
 
 - `model/fourbar3d_python.py`: analytical three-dimensional closed-loop mechanism.
 - `model/fourbar_optimization.py`: optimization problem, bounds, feasibility checks, and paired objective.
 - `data/optimization_input.json`: frozen 54-independent-variable input contract.
 - `data/target_source_workbook.xlsx`: source workbook and initialization record.
-- `data/target_initialized_equal_arc_76_mm.csv`: initialized 76-phase effective pseudo-three-dimensional design reference.
-- `data/final_variables_and_bounds.csv`: selected event variables and bounds.
+- `data/target_initialized_equal_arc_76_mm.csv`: initialized 76-phase cross-view design reference.
+- `data/final_variables_and_bounds.csv`: verified event variables and bounds.
 - `data/inverse_rotated_strict_trajectories.csv`: design-reference and generated wrist/wingtip trajectories.
-- `data/cma_generations.csv`: CMA-ES generation history.
-- `data/partition_splits.csv`: sensitivity-partition decisions.
-- `data/slsqp_calls.csv`: accepted SQP call history (legacy filename retained from the run record).
-- `data/sha256_manifest.json`: hashes for the frozen optimization inputs.
+- `data/cma_generations.csv`: 6,507-generation manuscript-run history.
+- `data/partition_splits.csv`: 340 executed sensitivity partitions.
+- `data/slsqp_calls.csv`: 51 accepted SQP refinements.
+- `data/sha256_manifest.json`: hashes for the frozen root exports.
 
-Independent event replay reproduced the reported metrics to a maximum absolute difference of `6.82e-13`. The launcher did not complete checkpoint-level finalization; the archive therefore supports the selected event and does not claim a finalized terminal checkpoint or a universal global optimum.
+The contract's historical `same_time` wording denotes retained wrist-tip index pairing on one normalized phase coordinate. It is not evidence of hardware synchronization, a common camera exposure instant, or metric stereo reconstruction.
 
-The frozen contract's historical `same_time` wording denotes retained wrist–tip index pairing on one normalized equal-arc phase coordinate; it must not be read as evidence of hardware synchronization, a common camera exposure instant, or metric stereo reconstruction. The archived contract, numerical target coordinates, and published source hashes remain unchanged so that the optimization task remains auditable.
+## Periodic-L6 extension
 
-## Complete independent 12-hour cold start
+`l6_extension/` contains the enlarged design-space model, input, selected candidate, phasewise replay, five-link screen, video-generation code, and independent replay audit. Joint reoptimization reduced Tip / Wrist / coupled RMSE to `39.04 / 39.60 / 39.32 mm`, a coupled reduction of `6.17 mm` (`13.56%`). The improvement belongs to the enlarged design space and is not an isolated causal effect of L6.
 
-The directory `cold_start_12h_seed20260888/` contains the exact frozen model, optimizer, formal input contract, target source files, a no-checkpoint launcher, terminal and lowest-recorded parameters, independent replay evidence, the Chinese Markdown/PDF report, machine-readable QA, and a complete SHA-256 manifest.
+## Historical independent cold start
 
-- Formal seed: `20260888`
-- Budget: `720` minutes with `8` workers
-- Search: all `54` independent variables, no anchor, no transferred design coordinates
-- Terminal Tip/Wrist/combined RMSE: `46.55424091900677 / 47.75784588717270 / 47.15988332962595 mm`
-- Terminal formal score: `47.82403217015845 mm`
-- Lowest valid recorded formal score: `47.80263765778889 mm`
-- Original-report Tip/Wrist/combined RMSE: `45.42783052714538 / 45.55794661256254 / 45.49293508862744 mm`
-- Original-report formal score: `45.812605455199936 mm`
+`cold_start_12h_seed20260888/` is retained for provenance. Its terminal Tip / Wrist / coupled RMSE was `46.55 / 47.76 / 47.16 mm`, with a terminal formal score of `47.824 mm`. This run is supplementary evidence and is not substituted for the manuscript event.
 
-The independent seed reproduces the original report's approximately `45-48 mm` metric regime. Stochastic evaluations and parameter vectors are not expected to be identical. This run is supplementary evidence rather than an equal-budget optimizer baseline. Tip and Wrist are not simultaneously below `25 mm`, so the target threshold is not claimed.
+## Evidence boundary
+
+Checkpoint replay is deterministic and hash-verifiable, whereas a fresh parallel stochastic search may diverge with hardware, operating system, numerical libraries, or process scheduling. The archive supports the reported sampled-phase kinematic results; it does not establish global optimality, between-sample collision freedom, structural adequacy, actuator performance, aerodynamics, or free flight.
