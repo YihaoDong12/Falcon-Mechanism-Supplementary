@@ -1,14 +1,13 @@
 # Falcon Supplementary Website
 
-《Coupled Wrist–Wingtip Path Synthesis for a Three-Joint Falcon-Inspired Flapping-Wing Mechanism》的独立补充材料网站。
+《Tolerance-Averaged Synthesis of Coupled Wrist–Wingtip Paths for a Three-Joint Falcon-Inspired Flapping-Wing Mechanism》的独立补充材料网站。
 
 ## 内容结构
 
 - `app/`：网页内容、动画和统一视觉样式。
 - `source_media/`：作者补充或替换的原始视频、图片与数据。
-- `public/media/web/`：按照网站规范生成的视频与封面帧。
-- `public/data/`：网页曲线直接读取的数据。
-- `public/reproducibility/`：与论文结果对应的模型代码、冻结输入、目标数据、最终变量和优化历史。
+- `public/media/web/`：视频与封面帧；`public/media/fig/`：论文插图。
+- `public/data/`：代码包、设计变量、轨迹与结果汇总。
 - `scripts/process-media.mjs`：统一转换视频。
 - `scripts/build-og.ps1`：使用真实机构图和确定性排版生成分享封面。
 

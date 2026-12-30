@@ -9,15 +9,10 @@ const output = join(root, "public", "media", "web");
 mkdirSync(output, { recursive: true });
 
 const slots = [
-  ["flight-front", "source_media/01_flight/front/source.mp4", "0.25"],
-  ["flight-rear", "source_media/01_flight/rear/source.mp4", "0.45"],
+  ["flight-rear", "source_media/01_flight/front/source.mp4", "0.25"],
   ["flight-side", "source_media/01_flight/side/source.mp4", "3.00"],
-  ["dlc-front", "source_media/02_dlc/front/source.mp4", "0.25"],
+  ["dlc-rear", "source_media/02_dlc/front/source.mp4", "0.25"],
   ["dlc-side", "source_media/02_dlc/side/source.mp4", "0.70"],
-  ["mechanism-motion", "source_media/03_mechanism/source.mp4", "0.25"],
-  ["optimization-convergence", "source_media/04_optimization/convergence/source.mp4", "30.00"],
-  ["design-variables-v3", "source_media/04_optimization/variables/source.mp4", "30.00"],
-  ["optimized-mechanism", "source_media/05_final_result/source.mp4", "30.00"],
 ];
 
 function run(args) {

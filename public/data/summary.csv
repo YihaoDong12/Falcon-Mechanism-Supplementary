@@ -1,0 +1,4 @@
+design,wingtip_rmse_mm,wrist_rmse_mm,coupled_rmse_mm,median_coupled_rmse_0p1mm_deviation_mm,peak_force_L3_5Hz_N,peak_force_L8_5Hz_N,peak_rotary_torque_5Hz_Nm
+MA,5.99,7.95,7.04,8.09,99,99,6.6
+MA-U,4.95,6.56,5.81,6.78,213,302,9.7
+RA,27.01,27.71,27.36,27.48,78,100,7.9

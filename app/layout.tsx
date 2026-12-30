@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import "./globals.css";
 
-const title = "Coupled Wrist–Wingtip Path Synthesis for a Three-Joint Falcon-Inspired Flapping-Wing Mechanism";
-const description = "Body-referenced falcon path reconstruction, coupled wrist–wingtip mechanism synthesis, deterministic replay, the periodic-L6 extension, code, and source data.";
+const title = "Tolerance-Averaged Synthesis of Coupled Wrist–Wingtip Paths for a Three-Joint Falcon-Inspired Flapping-Wing Mechanism";
+const description = "Synthesis of a falcon-inspired wrist-folding flapping-wing linkage: recordings, designs, figures, code and data.";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://yihaodong12.github.io/Falcon-Mechanism-Supplementary/"),

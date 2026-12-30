@@ -1,8 +1,0 @@
-{
-  "status": "running",
-  "updated_at_utc": "2026-08-14T02:12:59.327034+00:00",
-  "evaluation": 6614400,
-  "allowed_combinations": 1089224,
-  "rejected_combinations": 5525176,
-  "best_score": 47.80263765778888
-}

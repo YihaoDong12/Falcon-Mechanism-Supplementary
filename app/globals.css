@@ -94,3 +94,11 @@ body{background:#071018;color:#dce7eb;font-family:"Segoe UI Variable Display","A
 @keyframes orbit{to{transform:rotate(360deg)}}
 @media(max-width:900px){.hero{min-height:auto;grid-template-columns:1fr;padding-top:74px}.hero h1{font-size:42px!important}.hero-system{min-height:390px}.system-orbit b{font-size:52px!important}.hero-system ol{grid-template-columns:1fr;gap:7px}.hero-system li{text-align:left}.curve-copy{grid-template-columns:1fr}.curve-copy p{grid-column:auto;margin:0}.trajectory-views{grid-template-columns:1fr}.variables-film>div{display:block;padding:28px}.variables-film h3{margin:12px 0}.chapter{padding:76px 5vw}.paper-strip b{font-size:28px!important}#s03>.evidence-figure,#s04>.framework-frame{width:100%}.extension-summary{grid-template-columns:1fr;padding:28px 22px}.extension-media-grid{padding:8px;gap:10px}.extension-downloads{grid-template-columns:1fr}.extension-result figcaption{display:block}.extension-result figcaption span{display:block;margin-top:6px}}
 @media(prefers-reduced-motion:reduce){.hero-system:after{animation:none}}
+
+/* Full figures without cropping, readable notes, unobstructed hero video */
+.figure-stack .evidence-figure .figure-media,.evidence-figure .figure-media{aspect-ratio:auto!important;height:auto!important;max-height:none!important;overflow:visible!important;padding:18px!important;background:#fff!important}
+.evidence-figure .figure-media img{width:100%!important;max-width:1100px;height:auto!important;max-height:none!important;margin:0 auto;object-fit:contain!important;object-position:center!important}
+.method-note{color:#33424c!important}
+.hero-tag{position:static!important;margin-top:14px}
+.hero-media{flex-direction:column;justify-content:center}
+.hero-media video{height:auto!important;aspect-ratio:16/9;object-fit:contain!important;background:#fff}
