@@ -65,7 +65,7 @@ export default function Home() {
           <MediaCard kicker="REAR VIEW" title="Tracked landmarks" src="media/web/dlc-rear.mp4" poster="media/web/dlc-rear.jpg" />
           <MediaCard kicker="LATERAL VIEW" title="Tracked landmarks" src="media/web/dlc-side.mp4" poster="media/web/dlc-side.jpg" />
         </div>
-        <p className="method-note">The two views show different falcons in separate flights. The birds carried only the equipment that their owners use in training. The videos are shown in slow motion and are not time-calibrated.</p>
+        <p className="method-note">The two views show different falcons in separate flights. The transmitter on the light-plumaged falcon was fitted by its owner to locate the bird and is unrelated to this study. The videos are shown in slow motion and are not time-calibrated.</p>
       </section>
 
       <section className="chapter" id="s02">
@@ -117,7 +117,7 @@ export default function Home() {
       <section className="chapter" id="s06">
         <div className="section-head"><p>06 — CAD MODEL</p><h2>Construction and drive requirements</h2><span>三维模型与驱动需求</span></div>
         <EvidenceFigure src="media/fig/prototype.jpg" label="CAD" caption="Single-wing demonstrator with details of the drive and the wrist, and load curves of the synthesized designs" />
-        <p className="method-note">The CAD model documents the construction. Its link lengths have not been adapted to the synthesized values, and no hardware has been tested.</p>
+        <p className="method-note">The CAD model documents the construction. It has its own set of link lengths, and no hardware has been tested.</p>
       </section>
 
       <section className="chapter reproducibility" id="s07">
@@ -130,7 +130,7 @@ export default function Home() {
           <DownloadItem href="data/trajectories.csv" label="CSV · PATHS" title="Reference and generated paths" meta="76 corresponding points along the paths of each design, in mm" />
           <DownloadItem href="data/reference_paths.csv" label="CSV · REFERENCE" title="Length-normalized reference" meta="Wrist and wingtip paths before the pose is applied" />
         </div>
-        <p className="archive-note"><b>Scope.</b> The reference is a composite of two uncalibrated recordings and represents a wingbeat pattern, not the motion of one bird. The load analysis covers inertia and gravity. Aerodynamic loads and hardware tests are not included.</p>
+        <p className="archive-note"><b>Scope.</b> The reference is a mean wingbeat pattern reconstructed from two recordings in a body-fixed frame. The results cover the kinematics and the inertial and gravitational drive loads. Aerodynamic loads and hardware tests are not part of this material.</p>
         <p className="archive-note"><b>Previous version.</b> This page replaces the material published on 27 August 2026. The mechanism, the search and all numerical results have been revised. The earlier files remain in the history of the repository.</p>
       </section>
 
