@@ -60,12 +60,12 @@ export default function Home() {
       <section className="chapter" id="s01">
         <div className="section-head"><p>01 — RECORDINGS</p><h2>Falcon recordings and landmark tracking</h2><span>猎鹰录像与关键点跟踪</span></div>
         <div className="split-media">
-          <MediaCard kicker="REAR VIEW" title="Flight after release" src="media/web/flight-rear.mp4" poster="media/web/flight-rear.jpg" />
+          <MediaCard kicker="REAR VIEW · MIRRORED" title="Flight after release" src="media/web/flight-rear.mp4" poster="media/web/flight-rear.jpg" />
           <MediaCard kicker="LATERAL VIEW" title="Slow-motion export" src="media/web/flight-side.mp4" poster="media/web/flight-side.jpg" />
-          <MediaCard kicker="REAR VIEW" title="Tracked landmarks" src="media/web/dlc-rear.mp4" poster="media/web/dlc-rear.jpg" />
+          <MediaCard kicker="REAR VIEW · MIRRORED" title="Tracked landmarks" src="media/web/dlc-rear.mp4" poster="media/web/dlc-rear.jpg" />
           <MediaCard kicker="LATERAL VIEW" title="Tracked landmarks" src="media/web/dlc-side.mp4" poster="media/web/dlc-side.jpg" />
         </div>
-        <p className="method-note">The two views show different falcons in separate flights. The transmitter on the light-plumaged falcon was fitted by its owner to locate the bird and is unrelated to this study. The videos are shown in slow motion and are not time-calibrated.</p>
+        <p className="method-note">The two views show different falcons in separate flights. The rear view is mirrored so that both views show the right wing. The transmitter on the light-plumaged falcon was fitted by its owner to locate the bird and is unrelated to this study. The videos are shown in slow motion and are not time-calibrated.</p>
       </section>
 
       <section className="chapter" id="s02">
