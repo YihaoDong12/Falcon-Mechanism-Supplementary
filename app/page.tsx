@@ -60,12 +60,12 @@ export default function Home() {
       <section className="chapter" id="s01">
         <div className="section-head"><p>01 — RECORDINGS</p><h2>Falcon recordings and landmark tracking</h2><span>猎鹰录像与关键点跟踪</span></div>
         <div className="split-media">
-          <MediaCard kicker="REAR VIEW · MIRRORED" title="Flight after release" src="media/web/flight-rear.mp4" poster="media/web/flight-rear.jpg" />
+          <MediaCard kicker="REAR VIEW" title="Flight after release" src="media/web/flight-rear.mp4" poster="media/web/flight-rear.jpg" />
           <MediaCard kicker="LATERAL VIEW" title="Slow-motion export" src="media/web/flight-side.mp4" poster="media/web/flight-side.jpg" />
-          <MediaCard kicker="REAR VIEW · MIRRORED" title="Tracked landmarks" src="media/web/dlc-rear.mp4" poster="media/web/dlc-rear.jpg" />
+          <MediaCard kicker="REAR VIEW" title="Tracked landmarks" src="media/web/dlc-rear.mp4" poster="media/web/dlc-rear.jpg" />
           <MediaCard kicker="LATERAL VIEW" title="Tracked landmarks" src="media/web/dlc-side.mp4" poster="media/web/dlc-side.jpg" />
         </div>
-        <p className="method-note">The two views show different falcons in separate flights. The rear view is mirrored so that both views show the right wing. The transmitter on the light-plumaged falcon was fitted by its owner to locate the bird and is unrelated to this study. The videos are shown in slow motion and are not time-calibrated.</p>
+        <p className="method-note">The two views show different falcons in separate flights. Both views show the right wing. The transmitter on the light-plumaged falcon was fitted by its owner to locate the bird and is unrelated to this study. The videos are shown in slow motion and are not time-calibrated.</p>
       </section>
 
       <section className="chapter" id="s02">
@@ -117,7 +117,7 @@ export default function Home() {
       <section className="chapter" id="s06">
         <div className="section-head"><p>06 — CAD MODEL</p><h2>Construction and drive requirements</h2><span>三维模型与驱动需求</span></div>
         <EvidenceFigure src="media/fig/prototype.jpg" label="CAD" caption="Single-wing demonstrator with details of the drive and the wrist, and load curves of the synthesized designs" />
-        <p className="method-note">The CAD model documents the construction. It has its own set of link lengths, and no hardware has been tested.</p>
+        <p className="method-note">The CAD model has the synthesized dimensions of the MA design and shows that the mechanism can be manufactured. No interference between the parts was found over the wingbeat. No hardware has been tested.</p>
       </section>
 
       <section className="chapter reproducibility" id="s07">
