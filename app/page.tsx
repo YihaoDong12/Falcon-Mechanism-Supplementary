@@ -42,9 +42,9 @@ export default function Home() {
       <section className="hero" id="top">
         <div className="hero-ghost">FALCON</div>
         <div className="hero-copy">
-          <p className="eyebrow">SUPPLEMENTARY MATERIALS · UPDATED 30 DEC 2026</p>
+          <p className="eyebrow">SUPPLEMENTARY MATERIALS · UPDATED 31 DEC 2026</p>
           <h1>Tolerance-Averaged Synthesis of Coupled Wrist–Wingtip Paths for a Three-Joint Falcon-Inspired Flapping-Wing Mechanism</h1>
-          <p className="dek">Link lengths and periodic inputs of a three-joint flapping-wing linkage are selected together so that the wrist and the wingtip follow two different spatial paths. The paths were reconstructed from two video recordings of falcons. Link-length deviations and drive loads are included in the search.</p>
+          <p className="dek">Link lengths and periodic inputs of a three-joint flapping-wing linkage are selected together so that the wrist and the wingtip follow two different spatial paths. The paths were reconstructed from two video recordings of falcons. Link-length deviations, drive loads, the angles between all adjacent links and the distances between crossing links are included in the search.</p>
           <div className="authors">Yihao Dong · Vladimir Parezanovic · Yusra Abdulrahman<br/><span>Khalifa University · Aerospace Engineering</span></div>
         </div>
         <div className="hero-media">
@@ -54,7 +54,7 @@ export default function Home() {
       </section>
 
       <section className="paper-strip result-strip">
-        <b>5.99 mm</b><p>Wingtip RMSE</p><b>7.95 mm</b><p>Wrist RMSE</p><b>99 N</b><p>Peak length-drive force at 5 Hz</p><b>707 mm</b><p>Wing length</p>
+        <b>17.80 mm</b><p>Wingtip RMSE</p><b>19.51 mm</b><p>Wrist RMSE</p><b>100 N</b><p>Peak length-drive force at 5 Hz</p><b>707 mm</b><p>Wing length</p>
       </section>
 
       <section className="chapter" id="s01">
@@ -82,7 +82,7 @@ export default function Home() {
         <div className="mechanism-notes">
           <div><b>RA</b><h3>Rigid anchor</h3><p>The fold rod is attached to the forearm bell crank. The fold angle of the hand is constant for any link dimensions.</p></div>
           <div><b>MA</b><h3>Moving anchor</h3><p>The fold rod is attached to a moving joint of the wrist loop. The hand folds cyclically without an additional actuator.</p></div>
-          <div><b>54</b><h3>Design variables</h3><p>Link dimensions, the path of the input point, two periodic link lengths and the pose of the reference paths.</p></div>
+          <div><b>57</b><h3>Design variables</h3><p>Link dimensions and bend angles, the path of the input point, two periodic link lengths and the pose of the reference paths.</p></div>
         </div>
       </section>
 
@@ -98,14 +98,15 @@ export default function Home() {
       <section className="chapter" id="s05">
         <div className="section-head"><p>05 — RESULTS</p><h2>Generated motion and drive loads</h2><span>运动结果与驱动载荷</span></div>
         <div className="download-grid">
-          <div className="download-item"><span>MA · SELECTED DESIGN</span><h3>5.99 / 7.95 mm</h3><p>Wingtip and wrist RMSE. Peak length-drive force 99 N and torque 6.6 N m at 5 Hz.</p></div>
-          <div className="download-item"><span>MA-U · WITHOUT LOAD LIMITS</span><h3>4.95 / 6.56 mm</h3><p>Wingtip and wrist RMSE. Peak length-drive force 302 N and torque 9.7 N m at 5 Hz.</p></div>
-          <div className="download-item"><span>RA · CONSTANT FOLD</span><h3>27.01 / 27.71 mm</h3><p>Wingtip and wrist RMSE. Peak length-drive force 100 N and torque 7.9 N m at 5 Hz.</p></div>
+          <div className="download-item"><span>MA · SELECTED DESIGN</span><h3>17.80 / 19.51 mm</h3><p>Wingtip and wrist RMSE. Peak length-drive force 100 N and torque 7.9 N m at 5 Hz.</p></div>
+          <div className="download-item"><span>MA-U · WITHOUT LOAD LIMITS</span><h3>16.54 / 18.28 mm</h3><p>Wingtip and wrist RMSE. Peak length-drive force 217 N and torque 35.0 N m at 5 Hz.</p></div>
+          <div className="download-item"><span>RA · CONSTANT FOLD</span><h3>35.35 / 38.81 mm</h3><p>Wingtip and wrist RMSE. Peak length-drive force 97 N and torque 7.9 N m at 5 Hz.</p></div>
         </div>
         <div className="figure-stack" style={{ marginTop: 18 }}>
           <EvidenceFigure src="media/fig/paths.jpg" label="PATHS" caption="Generated and reference paths of the selected designs" />
           <EvidenceFigure src="media/fig/errors.jpg" label="ACCURACY" caption="Position error, error components and radius of curvature" />
           <EvidenceFigure src="media/fig/postures.jpg" label="WINGBEAT" caption="Recorded wingbeat and motion of the MA design" />
+          <EvidenceFigure src="media/fig/angles.jpg" label="ANGLE LIMITS" caption="Angles between links of adjacent loops with straight and with bent wrist links; all angles of the MA design stay below 180°" />
           <EvidenceFigure src="media/fig/drive_limit.jpg" label="DRIVE LOADS" caption="Origin and limitation of the drive forces" />
           <EvidenceFigure src="media/fig/tolerance.jpg" label="TOLERANCE" caption="Effect of random link-length deviations" />
           <EvidenceFigure src="media/fig/inputs.jpg" label="INPUTS" caption="Periodic input sets, strokes and harmonics" />
@@ -117,7 +118,7 @@ export default function Home() {
       <section className="chapter" id="s06">
         <div className="section-head"><p>06 — CAD MODEL</p><h2>Construction and drive requirements</h2><span>三维模型与驱动需求</span></div>
         <EvidenceFigure src="media/fig/prototype.jpg" label="CAD" caption="Single-wing demonstrator with details of the drive and the wrist, and load curves of the synthesized designs" />
-        <p className="method-note">The CAD model has the synthesized dimensions of the MA design and shows that the mechanism can be manufactured. No interference between the parts was found over the wingbeat. No hardware has been tested.</p>
+        <p className="method-note">The CAD model has the synthesized dimensions of the MA design and shows that the mechanism can be manufactured. No interference between the parts was found at 72 phases of the wingbeat. No hardware has been tested.</p>
       </section>
 
       <section className="chapter reproducibility" id="s07">
